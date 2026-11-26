@@ -1,731 +1,742 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kit Projeto Fechado — DIVIMO</title>
-<meta name="description" content="A estrutura de documentos que eu uso para entregar marcas de R$ 30 mil: proposta, contrato, briefing e mais 4 modelos editáveis no Illustrator.">
-<meta property="og:title" content="Kit Projeto Fechado — DIVIMO">
-<meta property="og:description" content="Use a estrutura que eu uso para entregar marcas de R$ 30 mil.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit Projeto Fechado · DIVIMO</title>
+<meta name="description" content="Os documentos que eu uso para vender e entregar marcas de R$ 30 mil: proposta, contrato, briefing, apresentação de marca e mais, editáveis no Illustrator.">
+<meta property="og:title" content="Kit Projeto Fechado · DIVIMO">
+<meta property="og:description" content="Projeto bem apresentado não pede desconto. A estrutura que eu uso para entregar marcas de R$ 30 mil.">
+<meta property="og:image" content="/projetofechado/img/ap-36-nami.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A0A0A'/><circle cx='22' cy='22' r='4' fill='%23AAFF00'/></svg>">
+<link rel="preload" href="/projetofechado/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/projetofechado/scrollcraft.css">
+<link rel="stylesheet" href="/projetofechado/profilecard.css">
+<link rel="stylesheet" href="/projetofechado/techtext.css">
 <style>
+@font-face{font-family:"Manrope";src:url("/projetofechado/fonts/Manrope.ttf") format("truetype");font-weight:200 800;font-display:swap}
 :root{
-  --ink:#0a0a0a; --ink-2:#1a1a1a; --line-d:#2a2a2a;
-  --paper:#e6e6e3; --paper-2:#f6f6f4; --line:#c9c9c4;
-  --grey:#8a8a85; --muted:#6b6b67; --muted-d:#a6a6a6;
-  --lime:#aaff00; --radius:22px;
+  --sc-canvas:#0A0A0A; --sc-surface:#161616;
+  --sc-ink:#F4F4F1; --sc-ink-soft:#A6A6A0;
+  --sc-accent:#AAFF00; --sc-accent-ink:#0A0A0A;
+  --sc-font-display:"Manrope",system-ui,sans-serif;
+  --sc-font-text:"Manrope",system-ui,sans-serif;
+  --paper:#E6E6E3; --paper-ink:#0A0A0A; --paper-soft:#5C5C57;
+  --line-d:#2A2A2A; --line-l:#C4C4BE;
+  --folio-h:0px;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Manrope',system-ui,sans-serif;background:var(--ink);color:#fff;-webkit-font-smoothing:antialiased;line-height:1.5}
-img{display:block;max-width:100%}
+html{background:var(--sc-canvas)}
+body{font-family:var(--sc-font-text);font-weight:500;background:var(--sc-canvas);color:var(--sc-ink);-webkit-font-smoothing:antialiased;margin:0}
+img{display:block}
 a{color:inherit}
-.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
-section{padding:112px 0}
-.light{background:var(--paper);color:var(--ink)}
-.white{background:var(--paper-2);color:var(--ink)}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1.5px solid currentColor;border-radius:999px;padding:8px 18px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
-.pill.lime{border-color:var(--lime);color:var(--lime)}
-.pill.fill{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1}
-h1{font-size:clamp(44px,7.4vw,104px)}
-h2{font-size:clamp(36px,5.2vw,72px)}
-h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.025em;line-height:1.1}
-.g{color:var(--grey)} .l{color:var(--lime)}
-.lead{font-size:clamp(17px,1.6vw,21px);color:var(--muted-d);max-width:640px}
-.light .lead,.white .lead{color:var(--muted)}
-.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.01em;padding:22px 34px;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 0 0 0 rgba(170,255,0,.0)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px -10px rgba(170,255,0,.55)}
-.btn svg{width:20px;height:20px}
-.btn.dark{background:var(--ink);color:#fff}
-.trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:20px;font-size:14px;color:var(--muted-d)}
-.light .trust,.white .trust{color:var(--muted)}
-.trust span{display:inline-flex;align-items:center;gap:8px}
-.trust svg{width:16px;height:16px;flex:none}
+.paper{background:var(--paper);--sc-ink:var(--paper-ink);--sc-ink-soft:var(--paper-soft);--sc-hairline:var(--line-l);color:var(--sc-ink)}
+.ink{background:var(--sc-canvas);color:var(--sc-ink)}
+.w{width:min(100% - 2*var(--sc-gutter),86rem);margin-inline:auto}
+.lab{font-size:var(--sc-t-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.soft{color:var(--sc-ink-soft)}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3{font-weight:700;letter-spacing:var(--sc-track-tight);line-height:var(--sc-leading-tight);text-wrap:balance;margin:0}
+p{text-wrap:pretty;margin:0}
+.pill{display:inline-flex;align-items:center;border:1.5px solid currentColor;border-radius:999px;padding:.42em 1.05em;font-size:var(--sc-t-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.pill--lime{background:var(--sc-accent);border-color:var(--sc-accent);color:var(--sc-accent-ink)}
 
-/* top bar */
-.top{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-d)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.brand{font-weight:800;letter-spacing:.18em;font-size:14px}
-.top .btn{padding:12px 22px;font-size:14px}
+/* ---------- folio (no fixed bar: the margin carries the chapter) ---------- */
+.folio{position:fixed;z-index:50;pointer-events:none;font-size:var(--sc-t-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:color .35s var(--sc-ease-out)}
+.folio a{pointer-events:auto}
+.folio--mark{position:absolute;top:18px;left:var(--sc-gutter);display:flex;align-items:center;gap:.9rem}
+.logo{height:30px;width:auto}
+.logo--dark{filter:invert(1)}
+.folio--mark b{font-weight:800;letter-spacing:.2em}
+.folio--cta{top:18px;right:var(--sc-gutter)}
+.folio--cta{top:12px;right:calc(var(--sc-gutter) - .8rem);padding:.45rem .8rem;border-radius:999px;transition:background .35s,color .35s}
+body[data-ground="light"] .folio--cta{background:rgb(230 230 227/.88)}
+body[data-ground="dark"] .folio--cta{background:rgb(10 10 10/.82)}
+.folio--cta a{font-size:var(--sc-t-sm);letter-spacing:.04em;padding:.15em .3em}
+.folio--page{bottom:28px;left:max(14px,calc(var(--sc-gutter)/2 - .8em));display:flex;gap:1em;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);transition:opacity .3s,color .35s}
+.folio--page.off{opacity:0}
+body[data-mid="light"] .folio--page{color:#0A0A0A}
+body[data-mid="dark"] .folio--page{color:#F4F4F1}
+.folio--page .fn{font-size:var(--sc-t-sm);letter-spacing:.04em}
+body[data-ground="light"] .folio{color:#0A0A0A}
+body[data-ground="dark"] .folio{color:#F4F4F1}
+.mbar{display:none}
 
-/* hero */
-.hero{padding:72px 0 96px;position:relative;overflow:hidden}
-.hero h1{margin:4px 0 28px;max-width:1000px}
-.hero .lead{margin-bottom:40px}
-.vsl{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--ink-2);border:1px solid var(--line-d);margin:8px 0 40px}
-.vsl{cursor:pointer}.vsl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--out,ease)}.vsl:hover img{transform:scale(1.03)}.vsl .play{background:linear-gradient(0deg,rgba(10,10,10,.55),rgba(10,10,10,.15))}.vsl .play i{transition:transform .45s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 0 0 rgba(170,255,0,.5);animation:pulse 2.2s infinite}.vsl:hover .play i{transform:scale(1.1)}.vsl .play{inset:auto 0 0 0!important;height:auto;display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;align-content:normal;text-align:left;gap:16px;padding:60px 28px 26px;background:linear-gradient(0deg,rgba(10,10,10,.75),rgba(10,10,10,0))!important}.vsl .play i{width:72px;height:72px;flex:none}.vsl .play b{align-self:center;color:#fff}
-.vsl .unmute{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--lime);color:var(--ink);border:0;border-radius:999px;padding:18px 30px;font:800 17px Manrope,sans-serif;cursor:pointer;box-shadow:0 10px 40px -10px rgba(0,0,0,.6);animation:pulse 2.2s infinite;z-index:2}.vsl .unmute span{margin-right:6px}
-@keyframes pulse{70%{box-shadow:0 0 0 22px rgba(170,255,0,0)}100%{box-shadow:0 0 0 0 rgba(170,255,0,0)}}
-.vsl .play{position:absolute;inset:0;display:grid;place-items:center;text-align:center;gap:14px;align-content:center}
-.vsl .play i{width:88px;height:88px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
-.vsl .play i svg{width:30px;height:30px;margin-left:5px}
-.vsl .play b{font-size:15px;letter-spacing:.12em;text-transform:uppercase}
-.vsl iframe,.vsl video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
-.price-tag{font-size:15px;color:var(--muted-d)}
-.price-tag b{color:#fff;font-size:22px}
+/* ---------- title page ---------- */
+.title{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:clamp(6rem,14vh,9rem);padding-bottom:clamp(2rem,5vh,3.5rem)}
+.title__grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--sc-5);align-content:center}
+.title h1{grid-column:1/11;font-size:clamp(3rem,1.4rem + 6.4vw,8rem);font-weight:700;line-height:.95;letter-spacing:-.045em}
+.title h1 .dot{display:inline-block;width:.16em;height:.16em;background:var(--sc-accent);border-radius:2px;margin-left:.06em;vertical-align:baseline}
+.title__lede{grid-column:1/7;margin-top:clamp(1.6rem,4vh,2.6rem);font-size:var(--sc-t-lg);line-height:1.45;color:var(--sc-ink-soft);max-width:36ch}
+.title__buy{grid-column:8/13;align-self:end;margin-top:clamp(1.6rem,4vh,2.6rem);font-size:var(--sc-t-lg);line-height:1.5}
+.runlink{font-weight:800;text-decoration:none;color:inherit;background:linear-gradient(var(--sc-accent),var(--sc-accent)) 0 92%/100% .32em no-repeat;padding:0 .1em;transition:background-size .3s var(--sc-ease-out),color .2s}
+.runlink:hover,.runlink:focus-visible{background-size:100% 100%;color:#0A0A0A}
+.paper .runlink{color:#0A0A0A}
+.title__meta{margin-top:.5rem;font-size:var(--sc-t-sm);color:var(--sc-ink-soft)}
+.toc{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-l);margin-top:clamp(2.5rem,7vh,4.5rem)}
+.toc a{display:block;text-decoration:none;padding:1rem 1rem 0 0;font-size:var(--sc-t-sm);font-weight:600;line-height:1.35}
+.toc a span{display:block;font-weight:800;margin-bottom:.35rem}
+.toc a:hover{color:var(--paper-soft)}
 
-/* marquee of docs */
-.strip{border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);overflow:hidden;padding:22px 0;background:var(--ink)}
-.strip .row{display:flex;gap:44px;width:max-content;animation:slide 38s linear infinite;font-weight:700;font-size:22px;letter-spacing:-.02em;color:var(--grey)}
-.strip .row span{display:inline-flex;align-items:center;gap:44px}
-.strip .row span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
-@keyframes slide{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.strip .row{animation:none}}
 
-/* pain */
-.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:56px}
-.pain{background:var(--paper-2);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:14px}
-.pain .x{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
-.pain .x svg{width:14px;height:14px}
-.pain p{color:var(--muted);font-size:16px}
-.turn{margin-top:72px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end}
-.turn p{font-size:20px;color:var(--muted)}
-.turn p b{color:var(--ink)}
 
-/* journey */
-.journey{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:64px}
-.step{border-top:2px solid var(--line-d);padding-top:18px;display:flex;flex-direction:column;gap:8px}
-.step.on{border-color:var(--lime)}
-.step small{font-size:13px;color:var(--grey);font-weight:600}
-.step b{font-size:18px;letter-spacing:-.02em;line-height:1.15}
-.step span{font-size:14px;color:var(--muted-d)}
-@media (max-width:980px){.journey{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
+/* ---------- capa: título editável ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cover{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:clamp(5rem,11vh,6.5rem) 0 clamp(2rem,5vh,3rem);color:#F4F4F1}
+.cover__kick{font-size:var(--sc-t-xs);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sc-ink-soft);margin-top:auto}
+.cover__tt{position:relative;width:100%;height:clamp(10rem,19vw,21rem);display:grid;margin-bottom:auto;color:#F4F4F1;font-family:"Manrope",system-ui,sans-serif}
+.cover__tt>div{position:relative;height:100%;min-height:0}
+.cover__tt canvas{position:absolute;inset:0}
+.cover__row{position:relative;z-index:3;margin-top:clamp(1.5rem,4vh,3rem);display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap;border-top:1px solid var(--line-d);padding-top:1.2rem}
+.cover__hint{display:block;font-size:var(--sc-t-sm);color:var(--sc-ink-soft);max-width:44ch}
+.cover__dot{display:inline-block;vertical-align:.05em;margin-right:.7rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--sc-accent);box-shadow:0 0 0 0 rgb(170 255 0/.5);animation:ping 2.4s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgb(170 255 0/.5)}70%{box-shadow:0 0 0 .7rem rgb(170 255 0/0)}100%{box-shadow:0 0 0 0 rgb(170 255 0/0)}}
+@media (prefers-reduced-motion:reduce){.cover__dot{animation:none}}
+.hint-m{display:none}
+@media (hover:none){.hint-m{display:inline}.hint-d{display:none}}
+.cover__buy{font-size:var(--sc-t-lg);line-height:1.45;max-width:34ch}
+@media (max-width:860px){
+  .cover{padding-top:4.5rem;padding-bottom:5.5rem}
+  .cover__tt{height:auto;align-content:center}
+  .cover{min-height:0}
+  .cover__tt{margin:1rem 0 0}
+  .cover__tt>div{height:30vw}
+  .cover__tt>div+div{margin-top:-9vw}
+  .cover__kick{margin-top:2.2rem}
+  .cover__buy{font-size:var(--sc-t-base)}
+}
 
-/* docs */
-.docs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;margin-top:64px}
-.doc{grid-column:span 4;background:var(--paper-2);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
-.doc.wide{grid-column:span 8}
-.doc .thumb{background:#d9d9d5;padding:26px 26px 0;display:flex;align-items:flex-end;justify-content:center;gap:12px;height:300px;overflow:hidden}
-.doc .thumb img{border-radius:8px 8px 0 0;box-shadow:0 18px 40px -18px rgba(0,0,0,.45);width:62%;height:auto}
-.doc.wide .thumb img{width:48%}
-.doc .body{padding:26px 28px 30px;display:flex;flex-direction:column;gap:10px}
-.doc .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
-.doc .num{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:0}
-.doc p{color:var(--muted);font-size:15.5px}
-@media (max-width:980px){.doc,.doc.wide{grid-column:span 12}.doc .thumb{height:260px}}
+/* ---------- abertura: o orçamento que vira projeto ---------- */
+.hero__stage{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto;column-gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(3.5rem,8vh,5rem) var(--sc-gutter) clamp(2.2rem,6vh,3.5rem)}
+.hero__copy h2{font-size:clamp(2.8rem,1.2rem + 4.4vw,6.2rem);font-weight:700;line-height:.95;letter-spacing:-.045em}
+.hero__copy h2 .dot{display:inline-block;width:.16em;height:.16em;background:var(--sc-accent);border-radius:2px;margin-left:.06em}
+.hero__lede{margin-top:clamp(1.2rem,3vh,2rem);font-size:var(--sc-t-lg);line-height:1.45;color:var(--sc-ink-soft);max-width:34ch}
+.hero__buy{margin-top:clamp(1.2rem,3vh,2rem);font-size:var(--sc-t-lg)}
+.hero__meta{margin-top:.4rem;font-size:var(--sc-t-sm);color:var(--sc-ink-soft)}
+.hero__vis{position:relative;aspect-ratio:16/11;width:100%;max-height:calc(100svh - 14rem);justify-self:center}
+.pg{position:absolute;left:8%;top:12%;width:84%;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgb(20 20 16/.12),0 24px 50px -18px rgb(20 20 16/.42);will-change:transform,opacity;opacity:0}
+.pg img{width:100%;height:auto}
+.chat{position:absolute;left:50%;top:50%;width:min(31rem,80%);translate:-50% -50%;background:#F7F7F4;border-radius:22px;box-shadow:0 2px 4px rgb(20 20 16/.1),0 30px 60px -24px rgb(20 20 16/.45);overflow:hidden;will-change:transform,opacity;font-size:clamp(.86rem,.6rem + .55vw,1.1rem)}
+.chat__top{display:flex;gap:.7rem;align-items:center;padding:.85rem 1rem;background:#0A0A0A;color:#F4F4F1}
+.chat__top i{width:2.1rem;height:2.1rem;border-radius:50%;background:linear-gradient(135deg,#8a8a85,#4a4a47)}
+.chat__top b{display:block;font-weight:700;font-size:.95em}
+.chat__top span{font-size:.75em;color:#A6A6A0}
+.chat__body{display:flex;flex-direction:column;gap:.5rem;padding:1.1rem 1rem 1.3rem;background:#E9E9E5}
+.bub{max-width:80%;padding:.6rem .8rem .45rem;border-radius:14px;line-height:1.35;font-weight:600;box-shadow:0 1px 1px rgb(0 0 0/.06)}
+.bub time{display:block;text-align:right;font-size:.68em;font-weight:600;color:#8a8a85;margin-top:.15rem}
+.bub--in{align-self:flex-start;background:#fff;border-top-left-radius:4px}
+.bub--out{align-self:flex-end;background:#DFF7B8;border-top-right-radius:4px}
+.bub s{text-decoration-thickness:2px;text-decoration-color:transparent;transition:text-decoration-color .3s}
+.hero.struck .bub s{text-decoration-color:#0A0A0A}
+.hero__cap{grid-column:2;position:relative;min-height:3.2em;font-size:var(--sc-t-sm);line-height:1.45;color:var(--sc-ink-soft);margin-top:1.2rem}
+.cap{position:absolute;inset:0 auto auto 0;max-width:46ch}
+.cap b{color:var(--sc-ink);font-weight:800;margin-right:.5em;letter-spacing:.08em;text-transform:uppercase;font-size:.8em}
+.cap--b{opacity:0}
+@media (max-width:860px){
+  .hero__stage{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;align-content:start;padding-top:2.4rem;padding-bottom:6.6rem;row-gap:.6rem}
+  .hero__copy h2{font-size:clamp(2.1rem,9vw,3rem)}
+  .hero__lede,.hero__buy{display:none}
+  .hero__meta{display:none}
+  .hero__vis{aspect-ratio:auto;height:100%;min-height:0;max-height:none}
+  .pg{left:0;width:100%;top:18%}
+  .chat{width:92%;font-size:.86rem}
+  .hero__cap{grid-column:1;margin-top:0}
+}
 
-/* proposta gallery */
-.gallery{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.gallery img{border-radius:14px;border:1px solid var(--line-d)}
-.gallery img:first-child{grid-column:span 2;grid-row:span 2}
-@media (max-width:780px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery img:first-child{grid-column:span 2;grid-row:auto}}
+/* ---------- chapter opener ---------- */
+.chap{padding-block:var(--sc-section)}
+.chap__head{display:grid;grid-template-columns:minmax(4rem,9rem) 1fr;gap:var(--sc-5);align-items:start;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.chap__no{font-size:var(--sc-t-xs);font-weight:800;letter-spacing:.14em;padding-top:.8em}
+.chap__head h2{font-size:var(--sc-t-3xl);max-width:16ch}
+.chap__head p{margin-top:var(--sc-5);font-size:var(--sc-t-lg);color:var(--sc-ink-soft);max-width:42ch;line-height:1.5}
 
-/* formats */
-.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
-.fmt{border:1px solid var(--line-d);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:12px;background:var(--ink-2)}
-.fmt .ic{width:46px;height:46px;border-radius:14px;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:15px}
-.fmt p{color:var(--muted-d);font-size:15.5px}
-@media (max-width:860px){.formats{grid-template-columns:1fr}}
+/* ---------- I · leaks ---------- */
+.leaks{border-top:1px solid var(--line-d)}
+.leak{display:grid;grid-template-columns:minmax(4rem,9rem) 1.1fr 1fr;gap:var(--sc-5);padding-block:clamp(1.4rem,3vw,2.3rem);border-bottom:1px solid var(--line-d);align-items:baseline}
+.leak__n{font-size:var(--sc-t-sm);font-weight:800;color:var(--sc-ink-soft)}
+.leak h3{font-size:var(--sc-t-xl);font-weight:700}
+.leak p{color:var(--sc-ink-soft);font-size:var(--sc-t-base);line-height:1.55;max-width:40ch}
+.verdict{margin-top:clamp(3rem,7vw,5.5rem);display:grid;grid-template-columns:minmax(4rem,9rem) 1fr;gap:var(--sc-5)}
+.verdict p{font-size:var(--sc-t-2xl);font-weight:700;letter-spacing:var(--sc-track-tight);line-height:1.08;max-width:20ch}
+.verdict em{font-style:normal;background:linear-gradient(var(--sc-accent),var(--sc-accent)) 0 88%/100% .14em no-repeat}
 
-/* math */
-.math{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
-.big{background:var(--ink);color:#fff;border-radius:var(--radius);padding:44px;display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:340px}
-.big .n{font-size:clamp(72px,10vw,140px);font-weight:700;letter-spacing:-.06em;line-height:.85;color:var(--lime)}
-.big p{color:var(--muted-d);font-size:18px;max-width:420px}
-.list{background:var(--paper-2);border-radius:var(--radius);padding:12px 36px}
-.list div{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:17px}
-.list div:last-child{border:0}
-.list b{white-space:nowrap}
-@media (max-width:860px){.math{grid-template-columns:1fr}}
+/* ---------- II · the path (pan) ---------- */
+.path [data-sc-stage]{display:flex;align-items:center}
+.rail{display:flex;gap:clamp(1.2rem,2.4vw,2.2rem);padding-inline:var(--sc-gutter);align-items:flex-end;will-change:transform}
+.rail__lead{flex:0 0 clamp(17rem,30vw,27rem);align-self:center;padding-right:2vw}
+.rail__lead .lab{display:block;margin-bottom:1.2rem}
+.rail__lead h2{font-size:var(--sc-t-2xl)}
+.rail__lead p{margin-top:1rem;color:var(--sc-ink-soft);font-size:var(--sc-t-base);line-height:1.55;max-width:30ch}
+.doc{flex:0 0 auto;width:min(var(--dw,22rem),80vw)}
+.doc__img{height:min(52vh,30rem);display:flex;align-items:flex-end}
+.doc__img img{height:100%;width:auto;max-width:none;border-radius:6px;box-shadow:0 1px 2px rgb(20 20 16/.12),0 14px 34px -12px rgb(20 20 16/.32)}
+.doc--land{--dw:min(46rem,72vw)}
+.doc--land .doc__img img{height:auto;width:100%;max-height:100%}
+.doc__cap{margin-top:1.1rem;display:grid;grid-template-columns:2.2rem 1fr;gap:.2rem .6rem}
+.doc__cap b{font-size:var(--sc-t-xs);font-weight:800;padding-top:.2em}
+.doc__cap h3{font-size:var(--sc-t-lg);font-weight:700;letter-spacing:var(--sc-track-snug)}
+.doc__cap h3 small{font-size:var(--sc-t-xs);font-weight:700;color:var(--sc-ink-soft);letter-spacing:.06em;margin-left:.4em}
+.doc__cap p{grid-column:2;color:var(--sc-ink-soft);font-size:var(--sc-t-sm);line-height:1.5;max-width:30ch}
+.doc .pill--lime{margin-left:.5em;vertical-align:.25em;font-size:.62rem;padding:.3em .8em}
+.rail__end{flex:0 0 clamp(16rem,24vw,22rem);align-self:center;font-size:var(--sc-t-lg);font-weight:700;line-height:1.3;letter-spacing:var(--sc-track-snug)}
+.rail__end span{display:block;margin-top:.8rem;font-size:var(--sc-t-sm);font-weight:500;color:var(--sc-ink-soft);line-height:1.5;letter-spacing:0}
+@media (prefers-reduced-motion:no-preference){
+  .path .doc{opacity:calc(.55 + .45 * clamp(0, (var(--sc-p,0) * 9 - var(--i,0) + 1.6), 1))}
+}
 
-/* about */
-.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.photo{aspect-ratio:4/5;border-radius:var(--radius);background:var(--ink-2);border:1px dashed var(--line-d);display:grid;place-items:center;text-align:center;color:var(--grey);font-size:14px;padding:30px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:36px 0}
-.stat{border-top:2px solid var(--lime);padding-top:14px}
-.stat b{display:block;font-size:clamp(34px,4vw,52px);letter-spacing:-.05em;line-height:1}
-.stat span{font-size:14px;color:var(--muted-d)}
-.clients{display:flex;flex-wrap:wrap;gap:8px}
-.clients span{background:var(--ink-2);border:1px solid var(--line-d);border-radius:999px;padding:9px 16px;font-size:14px;color:#ddd}
-@media (max-width:860px){.about{grid-template-columns:1fr}.photo{aspect-ratio:16/10}}
+/* ---------- intertitle (authored silence) ---------- */
+.inter{min-height:88svh;display:grid;place-items:center;text-align:center;padding:var(--sc-section) var(--sc-gutter)}
+.inter .lab{color:var(--sc-ink-soft)}
+.inter p{margin-top:1.4rem;font-size:var(--sc-t-2xl);font-weight:700;letter-spacing:var(--sc-track-tight);line-height:1.08;max-width:18ch}
 
-/* offer */
-.offer{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:56px;align-items:stretch}
-.card{background:var(--paper-2);border-radius:28px;padding:40px;color:var(--ink)}
-.card ul{list-style:none;display:flex;flex-direction:column;gap:14px;margin:26px 0 0}
-.card li{display:flex;gap:14px;font-size:17px;align-items:flex-start}
-.card li svg{width:22px;height:22px;flex:none;margin-top:2px}
-.pricebox{background:var(--ink);border:1px solid var(--line-d);border-radius:28px;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
-.pricebox .from{color:var(--muted-d);font-size:16px}
-.pricebox .val{font-size:clamp(64px,8vw,104px);font-weight:700;letter-spacing:-.06em;line-height:.9}
-.pricebox .val small{font-size:.38em;letter-spacing:-.02em;vertical-align:top;margin-right:6px}
-.pricebox .inst{font-size:16px;color:var(--muted-d)}
-.pricebox .btn{width:100%}
-.bump{display:flex;gap:16px;align-items:center;border:1px dashed var(--lime);border-radius:18px;padding:18px 20px;font-size:15px;color:#ddd}
-.bump img{width:96px;border-radius:8px}
-@media (max-width:860px){.offer{grid-template-columns:1fr}}
+/* ---------- III · the presentation (peak) ---------- */
+.deck [data-sc-stage]{display:grid;grid-template-columns:minmax(17rem,.78fr) 1.6fr;gap:clamp(2rem,4vw,4.5rem);align-items:center;padding:clamp(4.5rem,9vh,6rem) var(--sc-gutter) clamp(3.5rem,8vh,5rem)}
+.deck__copy .lab{display:block;color:var(--sc-ink-soft)}
+.deck__copy h2{margin-top:1.1rem;font-size:var(--sc-t-2xl);max-width:15ch}
+.deck__now{margin-top:clamp(1.6rem,5vh,3rem);border-top:1px solid var(--line-d);padding-top:1.2rem;min-height:9.5rem}
+.deck__pg{display:flex;justify-content:space-between;font-size:var(--sc-t-xs);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--sc-ink-soft)}
+.deck__pg b{color:var(--sc-accent);font-weight:800}
+.deck__t{margin-top:.9rem;font-size:var(--sc-t-xl);font-weight:700;letter-spacing:var(--sc-track-snug)}
+.deck__d{margin-top:.5rem;color:var(--sc-ink-soft);font-size:var(--sc-t-base);line-height:1.55;max-width:34ch}
+.deck__steps{display:flex;gap:6px;margin-top:1.4rem}
+.deck__steps i{flex:1;height:3px;border-radius:2px;background:#2A2A2A;overflow:hidden;position:relative}
+.deck__steps i::after{content:"";position:absolute;inset:0;background:var(--sc-ink);transform-origin:left;transform:scaleX(var(--f,0))}
+.frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1a1a1a;box-shadow:0 2px 4px rgb(0 0 0/.35),0 30px 80px -30px rgb(0 0 0/.9);width:100%;max-height:calc(100svh - 12rem);justify-self:center}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .after{clip-path:inset(0 calc(100% - var(--x,0%)) 0 0)}
+.seam{position:absolute;top:0;bottom:0;left:var(--x,0%);width:2px;margin-left:-1px;background:var(--sc-accent);opacity:var(--so,0);transition:opacity .2s}
+.seam::before{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--sc-accent);box-shadow:0 4px 18px rgb(0 0 0/.4)}
+.seam::after{content:"";position:absolute;top:50%;left:50%;width:14px;height:8px;margin:-4px 0 0 -7px;background:
+  linear-gradient(135deg,transparent 45%,#0A0A0A 45% 60%,transparent 60%) 0 0/50% 100% no-repeat,
+  linear-gradient(45deg,transparent 40%,#0A0A0A 40% 55%,transparent 55%) 100% 0/50% 100% no-repeat}
+.viewer{display:grid;gap:.9rem;width:100%}
+.legend{display:flex;justify-content:space-between;align-items:center;font-size:var(--sc-t-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.legend span{display:inline-flex;align-items:center;gap:.6em;transition:opacity .2s}
+.legend .la{opacity:calc(.35 + .65 * var(--ta,0));color:var(--sc-accent)}
+.legend .lb{opacity:calc(.35 + .65 * var(--tb,1));color:var(--sc-ink-soft)}
+.legend i{width:.7em;height:.7em;border-radius:50%;background:currentColor;display:inline-block}
+.deck__hint{margin-top:1rem;font-size:var(--sc-t-xs);color:var(--sc-ink-soft)}
 
-/* guarantee */
-.guar{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
-.seal{display:flex;align-items:center;gap:18px;background:var(--ink);color:#fff;border-radius:999px;padding:18px 40px 18px 22px}
-.seal b{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--lime);color:var(--ink);font-size:58px;letter-spacing:-.06em;line-height:1}
-.seal span{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-@media (max-width:700px){.guar{grid-template-columns:1fr}}
+/* ---------- III continued: chapters + bonus ---------- */
+.after-peak{padding-top:clamp(3rem,6vw,5rem)}
+.chapters{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.chlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.chlist li{display:grid;grid-template-columns:3rem 1fr;gap:.2rem 1rem;padding:1.05rem 0;border-bottom:1px solid var(--line-d)}
+.chlist b{font-weight:800;color:var(--sc-accent);font-size:var(--sc-t-sm)}
+.chlist h3{font-size:var(--sc-t-lg);font-weight:700}
+.chlist p{grid-column:2;color:var(--sc-ink-soft);font-size:var(--sc-t-sm);line-height:1.5}
+.stackcol{position:relative;display:grid;gap:clamp(1rem,2vw,1.5rem)}
+.stackcol img{width:100%;height:auto;border-radius:8px;box-shadow:0 20px 50px -24px rgb(0 0 0/.9)}
+.stackcol figure{margin:0}
+.stackcol figcaption{margin-top:.6rem;font-size:var(--sc-t-xs);color:var(--sc-ink-soft);letter-spacing:.04em}
+.bonus{margin-top:clamp(4rem,9vw,7rem);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,4vw,4rem);align-items:center;background:var(--sc-accent);color:#0A0A0A;border-radius:14px;padding:clamp(1.6rem,4vw,3.4rem)}
+.bonus .lab{display:block;margin-bottom:1rem}
+.bonus h3{font-size:var(--sc-t-2xl);line-height:1.04}
+.bonus p{margin-top:1rem;font-size:var(--sc-t-base);line-height:1.55;max-width:44ch;font-weight:600}
+.bonus ul{margin:1.2rem 0 0;padding:0;list-style:none;display:grid;gap:.4rem;font-weight:700;font-size:var(--sc-t-sm)}
+.bonus ul li::before{content:"+ ";font-weight:800}
+.bonus__imgs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.bonus__imgs img{width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px -14px rgb(0 0 0/.55)}
+.bonus__imgs img:first-child{grid-column:1/3}
 
-/* for who */
-.who{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:56px}
-.who > div{border-radius:var(--radius);padding:36px}
-.who .yes{background:var(--lime);color:var(--ink)}
-.who .no{background:var(--ink-2);border:1px solid var(--line-d);color:#fff}.who .no li{color:#bdbdb8}
-.who ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:20px;font-size:16.5px}
-.who li{display:flex;gap:12px}
-.who li::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;margin-top:9px;flex:none}
-@media (max-width:860px){.who{grid-template-columns:1fr}}
+/* ---------- IV · who ---------- */
+.who{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,5.5rem);align-items:start}
+.who__card{display:flex;justify-content:center}
+.who__card .profile-card{width:min(380px,100%)}
+.who__photo{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:4/5;background:#cfcfca}
+.who__photo img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover}
+.who__cap{margin-top:.7rem;font-size:var(--sc-t-xs);color:var(--sc-ink-soft)}
+.stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-l);margin-top:clamp(2rem,4vw,3rem)}
+.stats div{padding:1.2rem 0}
+.stats .big{font-size:var(--sc-t-4xl);font-weight:700;letter-spacing:-.05em;line-height:.95}
+.stats .big small{font-size:.45em;letter-spacing:-.02em}
+.stats p{margin-top:.5rem;color:var(--sc-ink-soft);font-size:var(--sc-t-sm)}
+.who__text p{font-size:var(--sc-t-base);line-height:1.65;max-width:52ch;margin-top:1.1rem}
+.who__text p:first-child{margin-top:0;font-size:var(--sc-t-lg);line-height:1.5;font-weight:600}
+.vsl{margin-top:clamp(2rem,4vw,3rem);border-radius:10px;overflow:hidden;background:#0A0A0A;aspect-ratio:16/9}
+.vsl video{width:100%;height:100%;display:block}
 
-/* faq */
-.faq{margin-top:48px;border-top:1px solid var(--line)}
-.faq details{border-bottom:1px solid var(--line);padding:26px 0}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-size:clamp(18px,1.8vw,22px);font-weight:700;letter-spacing:-.02em}
+/* ---------- V · offer ---------- */
+.offer{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
+.inc li{display:flex;justify-content:space-between;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line-d);font-weight:600}
+.inc li span{color:var(--sc-ink-soft);font-weight:500;font-size:var(--sc-t-sm);white-space:nowrap}
+.inc li.b{color:var(--sc-accent)}
+.inc li.b span{color:var(--sc-accent)}
+.price{position:sticky;top:6rem;border:1px solid var(--line-d);border-radius:14px;padding:clamp(1.6rem,3vw,2.6rem);background:var(--sc-surface);box-shadow:inset 0 1px 0 rgb(255 255 255/.06)}
+.price .lab{color:var(--sc-ink-soft)}
+.price .val{margin-top:.6rem;font-size:clamp(3.4rem,2rem + 4.6vw,6rem);font-weight:700;letter-spacing:-.05em;line-height:1}
+.price .val small{font-size:.32em;letter-spacing:0;vertical-align:.9em;margin-right:.15em}
+.price .inst{margin-top:.5rem;color:var(--sc-ink-soft);font-size:var(--sc-t-sm)}
+.buy{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;font-size:var(--sc-t-xl);padding:.15em .35em;min-height:44px}
+.buy svg{width:1.1em;height:1.1em}
+.price .note{margin-top:1.2rem;padding-top:1.1rem;border-top:1px solid var(--line-d);font-size:var(--sc-t-sm);line-height:1.55;color:var(--sc-ink-soft)}
+.price .note b{color:var(--sc-accent)}
+.guar{display:flex;gap:1rem;align-items:center;margin-top:1.1rem;font-size:var(--sc-t-sm);line-height:1.45}
+.guar i{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;border:1.5px solid var(--sc-accent);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--sc-accent);font-size:1.15rem}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem);margin-top:clamp(3.5rem,7vw,6rem)}
+.fit h3{font-size:var(--sc-t-lg);margin-bottom:.9rem}
+.fit ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line-d)}
+.fit li{padding:.8rem 0;border-bottom:1px solid var(--line-d);color:var(--sc-ink-soft);font-size:var(--sc-t-sm);line-height:1.5}
+.fit .yes li::before{content:"✓  ";color:var(--sc-accent);font-weight:800}
+.fit .no li::before{content:"×  ";font-weight:800}
+.faq{margin-top:clamp(3.5rem,7vw,6rem);display:grid;grid-template-columns:minmax(4rem,9rem) 1fr;gap:var(--sc-5)}
+.faq h3{font-size:var(--sc-t-xl);margin-bottom:1rem}
+.faq details{border-bottom:1px solid var(--line-d)}
+.faq details:first-of-type{border-top:1px solid var(--line-d)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem 0;font-weight:700;font-size:var(--sc-t-base)}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;flex:none;transition:transform .2s}
-.faq details[open] summary i{transform:rotate(45deg)}
-.faq summary i svg{width:12px;height:12px}
-.faq p{margin-top:14px;color:var(--muted);font-size:16.5px;max-width:800px}
+.faq summary::after{content:"+";font-weight:500;font-size:1.4em;line-height:.8;color:var(--sc-ink-soft);transition:transform .25s var(--sc-ease-out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 1.2rem;color:var(--sc-ink-soft);line-height:1.6;max-width:62ch;font-size:var(--sc-t-sm)}
 
-/* final */
-.final{text-align:left;padding:140px 0}
-.final h2{font-size:clamp(48px,9vw,140px);letter-spacing:-.055em;line-height:.88;margin-bottom:40px}
-footer{border-top:1px solid var(--line-d);padding:30px 0;font-size:13px;color:var(--grey)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* ---------- colophon ---------- */
+.colo{min-height:92svh;display:grid;grid-template-rows:1fr auto;padding-top:var(--sc-section);padding-bottom:clamp(1.6rem,4vh,2.5rem)}
+.colo h2{font-size:clamp(2.8rem,1.2rem + 6vw,7rem);line-height:.95;letter-spacing:-.045em;max-width:13ch}
+.colo__cta{margin-top:clamp(1.8rem,5vh,3rem);font-size:var(--sc-t-xl);font-weight:600;line-height:1.4;max-width:30ch}
+.colo__foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 2rem;border-top:1px solid var(--line-l);padding-top:1rem;font-size:var(--sc-t-xs);color:var(--sc-ink-soft);font-weight:600}
 
+/* ---------- reveal on media columns ---------- */
+.wipe{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s var(--sc-ease-out)}
+.wipe.on{clip-path:inset(0 0 0 0)}
 
-/* bonus apresentacao */
-.bonus{background:var(--ink);position:relative;overflow:hidden;border-top:1px solid var(--line-d)}
-.bonus .tag{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.bonus h2 .l{display:block}
-.bonus-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;margin-top:8px}
-.bonus-hero .quote{border-left:3px solid var(--lime);padding-left:22px;font-size:clamp(18px,1.7vw,22px);color:#e8e8e8;font-weight:500;line-height:1.45}
-.bonus-hero .quote small{display:block;margin-top:10px;font-size:14px;color:var(--grey);font-weight:600}
-.feature{margin-top:56px;border-radius:26px;overflow:hidden;border:1px solid var(--line-d);position:relative}
-.feature img{width:100%}
-.feature .badge{position:absolute;left:20px;bottom:20px;background:var(--lime);color:var(--ink);font-weight:800;border-radius:999px;padding:10px 18px;font-size:14px;letter-spacing:.02em}
-.chapters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:40px}
-.chapters div{background:var(--ink-2);border:1px solid var(--line-d);border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:6px}
-.chapters small{color:var(--lime);font-weight:700;font-size:13px}
-.chapters b{font-size:16px;letter-spacing:-.02em;line-height:1.15}
-@media (max-width:980px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.bonus-hero{grid-template-columns:1fr}}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
-.tools span{border:1px solid var(--line-d);border-radius:999px;padding:9px 16px;font-size:14px;color:#ddd}
-.slides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
-.slides img{border-radius:12px;border:1px solid var(--line-d);transition:transform .3s ease}
-.slides img:hover{transform:scale(1.025)}
-@media (max-width:780px){.slides{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bonus-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
-.bonus-more div{background:var(--ink-2);border:1px solid var(--line-d);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px}
-.bonus-more div:first-child{background:var(--lime);color:var(--ink);border-color:var(--lime)}
-.bonus-more small{font-size:13px;font-weight:700;letter-spacing:.1em;opacity:.7}
-.bonus-more b{font-size:19px;letter-spacing:-.02em}
-@media (max-width:780px){.bonus-more{grid-template-columns:1fr}}
-.combo{margin-top:44px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;background:var(--ink-2);border:1px solid var(--line-d);border-radius:24px;padding:26px 30px}
-.combo p{font-size:17px;color:#ddd;flex:1 1 320px}
-.combo p b{color:var(--lime)}
-
-
-/* ===== motion (inspirado no phantom.com) ===== */
-:root{--spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1)}
-html{scroll-behavior:smooth}
-.top{transition:top .6s var(--out),width .6s var(--out),border-radius .6s var(--out),background .4s ease;margin:0 auto;width:100%}
-.top.scrolled{top:12px;width:min(780px,calc(100% - 24px));border-radius:999px;border:1px solid var(--line-d);background:rgba(18,18,18,.78)}
-.top.scrolled .wrap{height:56px;padding:0 10px 0 18px}
-.btn{transition:transform .45s var(--spring),box-shadow .3s ease}
-.btn:hover{transform:scale(1.045)}
-.btn:active{transform:scale(.97);transition-duration:.15s}
-.btn svg{transition:transform .45s var(--spring)}
-.btn:hover svg{transform:translateX(5px)}
-.wl{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
-.wl>i{font-style:normal;display:inline-block;transform:translateY(105%);filter:blur(6px);opacity:0;transition:transform .9s var(--out),filter .9s var(--out),opacity .6s ease;transition-delay:calc(var(--d,0)*45ms)}
-.words-in .wl>i{transform:none;filter:none;opacity:1}
-.reveal{transform:translateY(40px) scale(.98);transition:opacity .9s var(--out),transform 1.1s var(--out)}
-.stg>*{opacity:0;transform:translateY(30px) scale(.96);transition:opacity .8s var(--out),transform 1s var(--out);transition-delay:calc(var(--i,0)*70ms)}
-.stg.in>*{opacity:1;transform:none}
-section.light,section.white,section.bonus{clip-path:inset(0 var(--ci,0px) round var(--cr,0px));will-change:clip-path}
-.chapters div,.bonus-more div{transition:transform .5s var(--spring),border-color .3s ease,opacity .8s var(--out)}
-.chapters div:hover,.bonus-more div:hover{transform:translateY(-6px)}
-@media (prefers-reduced-motion:reduce){.wl>i,.stg>*{transform:none!important;filter:none!important;opacity:1!important;transition:none!important}section.light,section.white,section.bonus{clip-path:none}}
-
-.logo{display:flex;align-items:center}.logo svg{height:42px;width:auto}
-.top.scrolled .logo svg{height:34px}
-/* docs: entrada suave */
-.docs.stg>.doc{transform:translateY(70px) scale(.97);filter:blur(8px);transition:opacity 1.2s var(--out),transform 1.5s var(--out),filter 1.2s var(--out);transition-delay:calc(var(--i,0)*120ms)}
-.docs.stg.in>.doc{transform:none;filter:none}
-.docs .doc .thumb img{transform:translateY(60px);transition:transform 1.6s var(--out),box-shadow .5s ease;transition-delay:calc(var(--i,0)*120ms + 250ms)}
-.docs.stg.in .doc .thumb img{transform:none}
-.docs .doc:hover .thumb img{transform:translateY(-8px);transition-delay:0s;transition-duration:.6s}
-.photo{padding:0;border:0;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08);transition:transform 1.6s var(--out)}.photo.in img{transform:none}
-/* mobile sticky cta */
-.mcta{display:none}
-@media (max-width:700px){
-  section{padding:80px 0}
-  .top .btn{display:none}
-  .mcta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30}
-  .mcta .btn{width:100%;padding:18px}
-  body{padding-bottom:86px}
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .deck [data-sc-stage]{grid-template-columns:1fr;align-content:center;gap:1.4rem;padding-top:4.5rem;padding-bottom:6.5rem}
+  .deck__copy{order:2}
+  .deck__copy h2{display:none}
+  .deck__copy>.lab{display:none}
+  .deck__now{margin-top:0;border-top:0;padding-top:0;min-height:0}
+  .frame{max-height:none}
 }
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-
-/* ===== ajustes mobile ===== */
-@media (max-width:700px){
-  section{padding:64px 0}
-  .wrap{padding-left:20px;padding-right:20px}
-  .top{background:rgba(10,10,10,.9)}
-  .top .wrap{height:56px}
-  .top.scrolled{top:10px;width:calc(100% - 20px)}
-  .top.scrolled .wrap{height:52px;padding:0 14px}
-  .logo svg,.top.scrolled .logo svg{height:30px}
-  .btn{font-size:16px;padding:18px 22px;gap:10px}
-  .hero .btn,.combo .btn,.final .btn,.pricebox .btn{width:100%}
-  .turn{grid-template-columns:1fr;gap:18px;margin-top:48px}
-  .turn p{font-size:18px}
-  .combo{padding:22px;gap:16px}
-  .combo p{flex-basis:100%;font-size:16px}
-  .vsl .unmute{font-size:14px;padding:11px 18px}
-  .vsl .play{padding:40px 18px 18px}
-  .vsl .play i{width:56px;height:56px}
-  .vsl .play b{font-size:12px}
-  .photo,.about .photo{aspect-ratio:4/5!important;max-height:72vh}
-  .photo img{object-position:55% 12%}
-  .about{gap:32px}
-  .pricebox{padding:26px 22px}
-  .bump{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
-  .bump img{width:140px}
-  .seal{padding:12px 26px 12px 12px;gap:14px;align-self:flex-start}
-  .seal b{width:66px;height:66px;font-size:40px}
-  .seal span{font-size:18px}
-  .guar{gap:28px}
-  .tools{gap:6px}
-  .tools span{font-size:13.5px;padding:7px 12px}
-  .chapters div{padding:14px}
-  .math > *{padding:24px!important}
-  .who > div{padding:26px 22px}
-  .doc .thumb{height:220px}
-  .feature{margin-top:36px}
-  section.light,section.white,section.bonus{clip-path:none!important}
-  .mcta .btn{font-size:17px}
+@media (max-width:860px){
+  .folio--cta,.folio--page{display:none}
+  .mbar{display:flex;position:fixed;z-index:60;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:.8rem;background:rgb(10 10 10/.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#F4F4F1;border-radius:999px;padding:.3rem .4rem .3rem 1.1rem;box-shadow:0 10px 30px -10px rgb(0 0 0/.5)}
+  .mbar span{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mbar a{flex:none;font-size:.95rem;padding:.2rem .35rem;margin-right:.7rem;min-height:44px;display:flex;align-items:center;background-position:0 78%}
+  .title h1{grid-column:1/-1;font-size:clamp(2.6rem,11vw,4rem)}
+  .title__lede,.title__buy{grid-column:1/-1}
+  .toc{grid-template-columns:1fr 1fr}
+  .toc a:last-child{grid-column:1/-1}
+  .chap__head,.verdict,.faq{grid-template-columns:1fr}
+  .chap__head h2{font-size:var(--sc-t-2xl)}
+  .leak{grid-template-columns:2.4rem 1fr}
+  .leak p{grid-column:2}
+  .doc{--dw:74vw}
+  .doc--land{--dw:86vw}
+  .doc__img{height:46svh}
+  .rail__lead{flex-basis:80vw}
+  .rail__end{flex-basis:70vw}
+  .chapters,.who,.offer,.fit,.bonus{grid-template-columns:1fr}
+  .who__photo{aspect-ratio:4/4.4}
+  .price{position:static}
+  .colo{padding-bottom:6rem}
 }
-
-@media (max-width:700px){
-  .wrap{width:calc(100% - 36px);padding-left:0;padding-right:0}
-  .math > *{padding:0!important}
-  .big{padding:28px!important;min-height:0;gap:18px}
-  .list{padding:6px 22px!important}
-  .list div{flex-direction:column;gap:4px;padding:16px 0;font-size:16px}
-  .list div span{color:var(--muted)}
-  .list b.l{align-self:flex-start}
-  .doc .thumb{height:auto;padding:28px 20px 0}
-  .doc .thumb img{width:44%!important}
-  .doc.wide .thumb img{width:70%!important}
-  .vsl .unmute{white-space:nowrap}
-  .doc .body{padding:22px}
-  .doc .meta{flex-direction:column;align-items:flex-start;gap:4px;font-size:12px}
-  .feature .badge{left:12px;bottom:12px;padding:7px 12px;font-size:11.5px}
-  .top,.top.scrolled{width:auto;margin:0;left:10px;background:rgba(10,10,10,.85);border:1px solid var(--line-d);border-radius:999px;display:inline-block}
-  .top{position:fixed;top:10px}
-  .top .wrap,.top.scrolled .wrap{width:auto;height:46px;padding:0 10px}
-  .logo svg,.top.scrolled .logo svg{height:28px}
-  .hero{padding-top:80px}
-  .guar{padding-bottom:0}
-}
-
-@media (max-width:700px){.seal{width:fit-content;justify-self:start;padding:10px 24px 10px 10px}}
 </style>
-<!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','243506938445507');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=243506938445507&ev=PageView&noscript=1"/></noscript>
 <!-- /Meta Pixel -->
 <script>fbq('track','ViewContent',{content_name:'Kit Projeto Fechado',content_ids:['9000745'],content_type:'product',value:79.90,currency:'BRL'});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]');if(a)fbq('track','InitiateCheckout',{content_name:'Kit Projeto Fechado',content_ids:['9000745'],value:79.90,currency:'BRL'});});</script>
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfuhlw2094");</script>
 </head>
-<body>
+<body data-ground="light">
 
-<header class="top">
-  <div class="wrap">
-    <a href="#" class="logo" aria-label="DIVIMO"><svg viewBox="160 362 760 356" fill="#fff" aria-hidden="true"><path d="Layer_1"/><path d="M244.65,581.22v-83.32h31.18c24.4,0,42.37,18.09,42.37,41.66s-17.97,41.66-42.37,41.66h-31.18ZM257.86,569.43h17.02c17.38,0,29.76-12.74,29.76-29.88s-12.38-29.88-29.76-29.88h-17.02v59.75Z"/><path d="M329.87,581.22v-83.32h13.21v83.32h-13.21Z"/><path d="M418.54,497.9h13.33l-28.92,83.32h-22.85l-28.92-83.32h14.04l26.66,79.39,26.66-79.39Z"/><path d="M439.96,581.22v-83.32h13.21v83.32h-13.21Z"/><path d="M555.42,581.22h-12.5v-80.46l-20,80.46h-23.21l-20-80.46v80.46h-12.5v-83.32h24.4l19.76,79.98,19.88-79.98h24.16v83.32Z"/><path d="M610.64,496.71c24.52,0,43.44,18.69,43.44,42.85s-18.93,42.85-43.44,42.85-43.56-18.69-43.56-42.85,18.93-42.85,43.56-42.85ZM610.64,570.27c16.9,0,29.87-13.33,29.87-30.71s-12.97-30.71-29.87-30.71-29.99,13.33-29.99,30.71,13.09,30.71,29.99,30.71Z"/><path d="M741.96,367.96h-403.92c-95.02,0-172.04,77.03-172.04,172.04h0c0,95.02,77.02,172.04,172.04,172.04h403.92c95.01,0,172.04-77.02,172.04-172.04h0c0-95.02-77.03-172.04-172.04-172.04ZM701.24,540c0,77.8-63.07,140.87-140.87,140.87h-221.91c-77.8,0-140.87-63.07-140.87-140.87h0c0-77.8,63.07-140.87,140.87-140.87h221.91c77.8,0,140.87,63.07,140.87,140.87h0ZM776.53,447.7h-9.28v22.87h-5.83v-22.87h-9.28v-5.39h24.38v5.39ZM811.05,470.57h-5.18v-27.18l-5.39,27.18h-9.71l-5.39-27.18v27.18h-4.96v-28.26h9.71l5.61,27.18,5.39-27.18h9.92v28.26Z"/></svg></a>
-    <a class="btn" href="#oferta">Quero o kit</a>
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<div class="folio folio--cta"><a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit · R$ 79,90</a></div>
+<div class="folio folio--page" aria-hidden="true"><span class="fn num" id="fn">—</span><span id="ft">Folha de rosto</span></div>
+<div class="mbar"><span id="mt">Kit Projeto Fechado</span><a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit · R$ 79,90</a></div>
+
+<main id="top">
+
+<!-- CAPA: título editável (TechText) -->
+<section class="cover ink" id="cover" data-folio="—|Capa" data-ground="dark">
+  <div class="folio folio--mark"><img class="logo" src="/projetofechado/img/divimo-logo.png" width="750" height="346" alt="DIVIMO"><span>Kit Projeto Fechado</span></div>
+  <h1 class="sr">Kit Projeto Fechado: os documentos para vender e entregar projetos de marca sem pedido de desconto</h1>
+  <p class="cover__kick w">Kit para designers e estúdios de branding</p>
+  <div class="cover__tt" id="tt"></div>
+  <div class="w cover__row">
+    <p class="cover__hint"><span class="cover__dot"></span><span class="hint-m">Toque e arraste as letras.</span><span class="hint-d">Passe o mouse, arraste e clique nas letras.</span> Editar tem que ser assim: livre.</p>
+    <p class="cover__buy">8 documentos em .ai, editáveis no Illustrator, por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit&nbsp;→</a></p>
   </div>
-</header>
+</section>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill lime">Para designers e estúdios de branding</span></div>
-    <h1>Use a estrutura que eu uso para entregar <span class="l">marcas de R$&nbsp;30&nbsp;mil.</span></h1>
-    <p class="lead">Proposta, contrato, briefing e mais 4 documentos prontos para editar no Illustrator. E, no checkout, a apresentação de marca de 56 páginas que eu uso para defender cada projeto.</p>
+<!-- ABERTURA: o orçamento que vira projeto -->
+<section class="hero paper" id="hero" data-sc-act="pin" data-sc-span="2.8" data-folio="—|Antes e depois" data-ground="light">
+  <div data-sc-stage class="hero__stage">
+    <div class="hero__copy">
+      <h2>Projeto bem apresentado não pede desconto<span class="dot" aria-hidden="true"></span></h2>
+      <p class="hero__lede">Os documentos que eu uso para vender e entregar marcas de R$ 30 mil. Do primeiro orçamento ao termo de entrega, editáveis no Illustrator.</p>
+      <p class="hero__buy">O kit completo sai por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit&nbsp;→</a></p>
+      <p class="hero__meta">8 arquivos em .ai + PDF · acesso imediato · 7 dias de garantia</p>
+    </div>
+    <div class="hero__vis" id="hv" aria-hidden="true">
+      <div class="pg pg--9"><img src="/projetofechado/img/ap-55.webp" width="1600" height="900" alt=""></div>
+      <div class="pg pg--1"><img src="/projetofechado/img/ap-12.webp" width="1600" height="900" alt=""></div>
+      <div class="pg pg--7"><img src="/projetofechado/img/ap-17.webp" width="1600" height="900" alt=""></div>
+      <div class="chat">
+        <div class="chat__top"><i></i><div><b>Cliente novo</b><span>online</span></div></div>
+        <div class="chat__body">
+          <p class="bub bub--in">Oi! Quanto fica a identidade visual da minha empresa?<time>09:41</time></p>
+          <p class="bub bub--out">Fica R$ 14.900 😊<time>09:43 ✓✓</time></p>
+          <p class="bub bub--in">Nossa, achei caro 😬<time>09:52</time></p>
+          <p class="bub bub--in">Faz por <s>5 mil</s>?<time>09:52</time></p>
+        </div>
+      </div>
+    </div>
+    <div class="hero__cap" aria-hidden="true">
+      <p class="cap cap--a"><b>Sem proposta</b> O preço chega sozinho no chat, e a resposta é um pedido de desconto.</p>
+      <p class="cap cap--b"><b>Com o kit</b> Os mesmos R$ 14.900, defendidos por uma apresentação de marca: mercado, público, dados e próximos passos.</p>
+    </div>
+  </div>
+</section>
 
-    <!-- VSL: troque o bloco .play por <iframe> do YouTube/Vimeo ou <video> quando o vídeo estiver pronto -->
-    <div class="vsl" id="vsl" role="button" tabindex="0" aria-label="Assistir ao vídeo">
-      <img src="/projetofechado/img/vsl-poster.jpg" alt="">
-      <div class="play">
-        <i><svg viewBox="0 0 24 24" fill="#0a0a0a" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i>
-        <b>Assista antes de comprar</b>
+<!-- I · O VAZAMENTO -->
+<section id="i" class="chap ink" data-folio="I|Onde o projeto vaza" data-ground="dark">
+  <div class="w">
+    <header class="chap__head" data-sc-in data-sc-stagger="60">
+      <span class="chap__no">CAPÍTULO I</span>
+      <div><h2>Quatro lugares onde o designer perde dinheiro.</h2>
+      <p>Quase nunca é o traço. É o que acontece antes e depois dele.</p></div>
+    </header>
+    <div class="leaks" data-sc-in data-sc-stagger="80">
+      <div class="leak"><span class="leak__n">01</span><h3>O orçamento sai como mensagem de WhatsApp.</h3><p>O cliente compara pelo preço, porque o preço é a única coisa que ele vê.</p></div>
+      <div class="leak"><span class="leak__n">02</span><h3>O contrato é copiado da internet, ou nem existe.</h3><p>Aí vem a revisão infinita e o “só mais um ajuste”.</p></div>
+      <div class="leak"><span class="leak__n">03</span><h3>O briefing acontece no chat.</h3><p>A direção nasce torta e o retrabalho fica com você.</p></div>
+      <div class="leak"><span class="leak__n">04</span><h3>Ninguém diz quando o projeto terminou.</h3><p>Ele não fecha, não vira depoimento, e o próximo demora a começar.</p></div>
+    </div>
+    <div class="verdict" data-sc-in><span></span><p>Não é falta de talento. É falta de <em>estrutura</em>.</p></div>
+  </div>
+</section>
+
+<!-- II · O CAMINHO (pan) -->
+<section id="ii" class="path paper" data-sc-act="pan" data-sc-span="6.2" data-folio="II|O caminho completo" data-ground="light">
+  <div data-sc-stage>
+    <div class="rail" data-sc-pan="0.04">
+      <div class="rail__lead">
+        <span class="lab">Capítulo II</span>
+        <h2>Oito arquivos. Um projeto inteiro.</h2>
+        <p>Na ordem em que você vai usar, do primeiro contato até o depoimento do cliente.</p>
+      </div>
+      <article class="doc" style="--i:1"><div class="doc__img"><img src="/projetofechado/img/tabela.webp" width="900" height="1273" alt="Tabela de pacotes da DIVIMO, uma página"></div>
+        <div class="doc__cap"><b>01</b><h3>Tabela de pacotes</h3><p>Ancora o seu valor antes da primeira conversa.</p></div></article>
+      <article class="doc doc--land" style="--i:2"><div class="doc__img"><img src="/projetofechado/img/proposta-01.webp" width="1600" height="900" alt="Capa da proposta comercial"></div>
+        <div class="doc__cap"><b>02</b><h3>Proposta comercial <small>15 PÁGS</small></h3><p>Diagnóstico, etapas e três pacotes. O cliente escolhe o do meio.</p></div></article>
+      <article class="doc" style="--i:3"><div class="doc__img"><img src="/projetofechado/img/contrato.webp" width="900" height="1273" alt="Primeira página do contrato"></div>
+        <div class="doc__cap"><b>03</b><h3>Contrato <small>4 PÁGS</small></h3><p>Escopo, prazos e rodadas de ajuste por escrito.</p></div></article>
+      <article class="doc" style="--i:4"><div class="doc__img"><img src="/projetofechado/img/recibo.webp" width="900" height="1273" alt="Recibo de pagamento"></div>
+        <div class="doc__cap"><b>04</b><h3>Recibo</h3><p>Até o pagamento fica com cara de marca.</p></div></article>
+      <article class="doc" style="--i:5"><div class="doc__img"><img src="/projetofechado/img/briefing.webp" width="900" height="1273" alt="Primeira página do briefing de marca"></div>
+        <div class="doc__cap"><b>05</b><h3>Briefing de marca <small>7 PÁGS</small></h3><p>As perguntas certas antes do primeiro traço.</p></div></article>
+      <article class="doc doc--land" style="--i:6"><div class="doc__img"><img src="/projetofechado/img/ap-01-nami.webp" width="1600" height="900" alt="Capa da apresentação de marca aplicada à NAMI Empreendimentos"></div>
+        <div class="doc__cap"><b>06</b><h3>Apresentação de marca <small>56 PÁGS</small><span class="pill pill--lime">Bônus</span></h3><p>A peça que faz o cliente aprovar. O capítulo III é inteiro dela.</p></div></article>
+      <article class="doc" style="--i:7"><div class="doc__img"><img src="/projetofechado/img/termo.webp" width="900" height="1273" alt="Termo de aceite e entrega"></div>
+        <div class="doc__cap"><b>07</b><h3>Termo de aceite</h3><p>O projeto fecha de verdade, com assinatura.</p></div></article>
+      <article class="doc" style="--i:8"><div class="doc__img"><img src="/projetofechado/img/pesquisa.webp" width="900" height="1273" alt="Pesquisa de satisfação"></div>
+        <div class="doc__cap"><b>08</b><h3>Pesquisa de satisfação</h3><p>Vira o depoimento que vende o próximo projeto.</p></div></article>
+      <p class="rail__end">Tudo em .ai, para você trocar cor, fonte e grid e colocar a sua marca.<span>Mais um PDF interativo com sumário clicável para visualizar o kit inteiro.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- INTERTÍTULO (silêncio autoral antes do pico) -->
+<section class="inter ink" data-folio="III|A apresentação de marca" data-ground="dark">
+  <div data-sc-in data-sc-stagger="90">
+    <span class="lab">Capítulo III</span>
+    <p>Agora, a peça que faz o cliente dizer sim.</p>
+  </div>
+</section>
+
+<!-- III · A APRESENTAÇÃO (pico) -->
+<section id="iii" class="deck ink" data-sc-act="pin" data-sc-span="10" data-folio="III|A apresentação de marca" data-ground="dark">
+  <div data-sc-stage>
+    <div class="deck__copy">
+      <span class="lab">A apresentação de marca · 56 páginas</span>
+      <h2>Role, e veja o modelo virar uma marca de verdade.</h2>
+      <div class="deck__now" aria-live="polite">
+        <div class="deck__pg"><span id="dk-ch">Capa</span><span><b id="dk-pg">01</b> / 56</span></div>
+        <h3 class="deck__t" id="dk-t">O nome do cliente na primeira página</h3>
+        <p class="deck__d" id="dk-d">Antes de qualquer imagem, ele já sente que a marca é dele.</p>
+        <div class="deck__steps" id="dk-steps" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="viewer" id="frame">
+      <div class="frame">
+        <img class="before" id="dk-a" src="/projetofechado/img/ap-01.webp" width="1600" height="900" alt="Página-modelo da apresentação">
+        <img class="after" id="dk-b" src="/projetofechado/img/ap-01-nami.webp" width="1600" height="900" alt="A mesma página com o projeto NAMI Empreendimentos aplicado">
+        <span class="seam" aria-hidden="true"></span>
+      </div>
+      <div class="legend" aria-hidden="true"><span class="la"><i></i>Projeto NAMI aplicado</span><span class="lb">Modelo do kit<i></i></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chap ink after-peak" data-folio="III|A apresentação de marca" data-ground="dark">
+  <div class="w">
+    <div class="chapters">
+      <div data-sc-in data-sc-stagger="60">
+        <h2 class="sc-display" style="font-size:var(--sc-t-2xl);max-width:14ch">Sete capítulos. Do diagnóstico ao sistema.</h2>
+        <p class="soft" style="margin-top:1.2rem;font-size:var(--sc-t-base);line-height:1.6;max-width:44ch">É aqui que você usa as ferramentas mais ricas para criar e defender a marca: concorrentes, posicionamento, arquétipo, tom de voz, conceito. O cliente não aprova por gosto. Aprova porque entendeu.</p>
+        <ol class="chlist" style="margin-top:2rem">
+          <li><b>01</b><h3>Ponto de partida</h3><p>Quem é a empresa, o que vocês ouviram e onde ela quer chegar.</p></li>
+          <li><b>02</b><h3>O território</h3><p>Concorrentes, palavras que o setor repete e o mapa de espaço livre.</p></li>
+          <li><b>03</b><h3>As pessoas</h3><p>Público, hábitos, pontos de contato e a jornada com as emoções.</p></li>
+          <li><b>04</b><h3>A alma da marca</h3><p>Propósito, arquétipo, tom de voz, atributos e moodboard.</p></li>
+          <li><b>05</b><h3>Da ideia à forma</h3><p>Caminhos, construção do logotipo, símbolo e variações.</p></li>
+          <li><b>06</b><h3>O sistema</h3><p>Cores, tipografia, elementos gráficos e direção fotográfica.</p></li>
+          <li><b>07</b><h3>A marca viva</h3><p>Papelaria, digital, experiência física e próximos passos.</p></li>
+        </ol>
+      </div>
+      <div class="stackcol">
+        <figure data-sc-parallax="-0.8"><img class="wipe" src="/projetofechado/img/ap-14.webp" width="1600" height="900" alt="Página do mapa de espaço livre" loading="lazy"><figcaption>Cap. 02 · Onde há espaço livre</figcaption></figure>
+        <figure data-sc-parallax="-0.3"><img class="wipe" src="/projetofechado/img/ap-23.webp" width="1600" height="900" alt="Página do arquétipo de marca" loading="lazy"><figcaption>Cap. 04 · Arquétipo de marca</figcaption></figure>
+        <figure data-sc-parallax="0.3"><img class="wipe" src="/projetofechado/img/ap-19.webp" width="1600" height="900" alt="Página da jornada do cliente" loading="lazy"><figcaption>Cap. 03 · A jornada e suas emoções</figcaption></figure>
       </div>
     </div>
 
-    <div class="hero-cta">
-      <a class="btn" href="#oferta">Quero o Kit Projeto Fechado
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <span class="price-tag">por apenas <b>R$ 79,90</b> ou 12x</span>
-    </div>
-    <div class="trust">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="#aaff00" stroke-width="2.4"><path d="M5 12l4 4L19 6"/></svg>Acesso imediato</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="#aaff00" stroke-width="2.4"><path d="M5 12l4 4L19 6"/></svg>7 dias de garantia</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="#aaff00" stroke-width="2.4"><path d="M5 12l4 4L19 6"/></svg>Pagamento seguro pela Hotmart</span>
-    </div>
-  </div>
-</section>
-
-<div class="strip" aria-hidden="true"><div class="row">
-  <span>Tabela de preços</span><span>Proposta comercial</span><span>Contrato</span><span>Recibo</span><span>Briefing de marca</span><span>Termo de aceite</span><span>Pesquisa de satisfação</span><span style="color:#aaff00">Bônus: Apresentação de marca</span>
-  <span>Tabela de preços</span><span>Proposta comercial</span><span>Contrato</span><span>Recibo</span><span>Briefing de marca</span><span>Termo de aceite</span><span>Pesquisa de satisfação</span><span style="color:#aaff00">Bônus: Apresentação de marca</span>
-</div></div>
-
-<!-- DOR -->
-<section class="light">
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill">O problema</span></div>
-    <h2 class="reveal">Você cria marcas incríveis.<br><span class="g">Mas apresenta como amador?</span></h2>
-    <div class="pains">
-      <div class="pain reveal"><span class="x"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg></span><h3>Orçamento no WhatsApp</h3><p>O cliente recebe um valor solto numa mensagem, compara com o sobrinho e some.</p></div>
-      <div class="pain reveal"><span class="x"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg></span><h3>Contrato copiado da internet</h3><p>Ou nenhum contrato. Aí vêm as revisões infinitas e o "só mais um ajustezinho".</p></div>
-      <div class="pain reveal"><span class="x"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg></span><h3>Briefing de conversa</h3><p>Sem perguntas certas, você descobre o que o cliente queria só na apresentação.</p></div>
-      <div class="pain reveal"><span class="x"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg></span><h3>Entrega sem fim</h3><p>Não existe um documento que diga "acabou". O projeto nunca fecha de verdade.</p></div>
-    </div>
-    <div class="turn reveal">
-      <h2>Projeto fechado começa <span class="g">antes do primeiro rabisco.</span></h2>
-      <p>Cliente que paga bem compra <b>segurança</b>. Ele precisa ver processo, clareza e profissionalismo em cada documento que recebe. Foi isso que eu organizei neste kit.</p>
-    </div>
-  </div>
-</section>
-
-<!-- BONUS: APRESENTACAO DE MARCA -->
-<section class="bonus" id="apresentacao">
-  <div class="wrap">
-    <div class="tag"><span class="pill fill">Bônus exclusivo do checkout</span><span class="pill lime">+ R$ 29,90</span></div>
-    <h2 class="reveal">A apresentação que defende a marca.<span class="l">56 páginas. 7 capítulos.</span></h2>
-    <div class="bonus-hero reveal">
-      <p class="lead" style="margin-top:28px">É a peça que transforma o seu trabalho em decisão do cliente. Do diagnóstico ao sistema visual, cada página mostra o porquê de cada escolha, e o cliente aprova a marca entendendo o valor do que comprou.</p>
-      <p class="quote">"É ali que eu aplico as ferramentas mais ricas para criar e defender a marca para o cliente."<small>Diego Vieira, DIVIMO</small></p>
-    </div>
-    <div class="feature reveal"><img src="/projetofechado/img/ap-03b.jpg" alt="Manifesto da apresentação de marca" loading="lazy"><span class="badge">Apresentação de marca · .ai editável</span></div>
-    <div class="chapters reveal">
-      <div><small>01</small><b>Ponto de partida</b></div>
-      <div><small>02</small><b>O território</b></div>
-      <div><small>03</small><b>As pessoas</b></div>
-      <div><small>04</small><b>A alma da marca</b></div>
-      <div><small>05</small><b>Da ideia à forma</b></div>
-      <div><small>06</small><b>O sistema</b></div>
-      <div><small>07</small><b>A marca viva</b></div>
-    </div>
-    <div class="tools reveal">
-      <span>Análise de concorrentes</span><span>Mapa de posicionamento</span><span>Semântica do mercado</span><span>Perfil de público</span><span>Jornada emocional</span><span>Missão, visão e valores</span><span>Arquétipos</span><span>Tom de voz</span><span>Atributos de percepção</span><span>Conceito criativo</span><span>Construção do logo</span><span>Grid e geometria</span><span>Paleta e tipografia</span><span>Aplicações</span>
-    </div>
-    <div class="slides reveal">
-      <img src="/projetofechado/img/ap-14.jpg" alt="Mapa de posicionamento" loading="lazy">
-      <img src="/projetofechado/img/ap-19.jpg" alt="Jornada emocional" loading="lazy">
-      <img src="/projetofechado/img/ap-23.jpg" alt="Arquétipo da marca" loading="lazy">
-      <img src="/projetofechado/img/ap-24.jpg" alt="Tom de voz" loading="lazy">
-      <img src="/projetofechado/img/ap-27.jpg" alt="O que não queremos ser" loading="lazy">
-      <img src="/projetofechado/img/ap-28.jpg" alt="Conceito criativo" loading="lazy">
-      <img src="/projetofechado/img/ap-32.jpg" alt="Três caminhos tipográficos" loading="lazy">
-      <img src="/projetofechado/img/ap-44.jpg" alt="Paleta de cores" loading="lazy">
-      <img src="/projetofechado/img/ap-54.jpg" alt="Você pediu, nós entregamos" loading="lazy">
-    </div>
-    <div class="bonus-more reveal">
-      <div><small>BÔNUS · .AI</small><b>Apresentação de marca</b><span>56 páginas</span></div>
-      <div><small>BÔNUS · .AI</small><b>Manuais da marca</b><span>Essencial e completo</span></div>
-      <div><small>BÔNUS · .AI</small><b>Kit de boas-vindas</b><span>9 páginas para receber o cliente</span></div>
-    </div>
-    <div class="combo reveal">
-      <p>Para levar, é só marcar o bônus na página de pagamento: <b>kit + apresentação + manuais + boas-vindas por R$ 109,80</b>. Ele aparece só no checkout.</p>
-      <a class="btn" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10">Quero o kit com o bônus
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- JORNADA -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill lime">A jornada completa</span></div>
-    <h2 class="reveal">7 documentos.<br><span class="g">Do primeiro contato à entrega final.</span></h2>
-    <div class="journey reveal">
-      <div class="step on"><small>01</small><b>Tabela de preços</b><span>Primeiro contato</span></div>
-      <div class="step on"><small>02</small><b>Proposta comercial</b><span>Apresenta e vende</span></div>
-      <div class="step on"><small>03</small><b>Contrato</b><span>Formaliza</span></div>
-      <div class="step on"><small>04</small><b>Recibo</b><span>Registra o pagamento</span></div>
-      <div class="step on"><small>05</small><b>Briefing</b><span>Abre o projeto</span></div>
-      <div class="step on"><small>06</small><b>Termo de aceite</b><span>Fecha a entrega</span></div>
-      <div class="step on"><small>07</small><b>Pesquisa</b><span>Gera depoimento</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- O QUE VEM -->
-<section class="light">
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill">O que você recebe</span></div>
-    <h2 class="reveal">Tudo pronto.<br><span class="g">É só trocar <span style="white-space:nowrap">os [colchetes].</span></span></h2>
-    <div class="docs">
-      <article class="doc wide">
-        <div class="thumb"><img src="/projetofechado/img/proposta-01.jpg" alt="Capa da proposta comercial" loading="lazy" style="border-radius:8px 8px 0 0;width:72%"></div>
-        <div class="body"><div class="meta">PROPOSTA COMERCIAL<span class="num">15 páginas</span></div><h3>A peça que fecha o projeto</h3><p>Diagnóstico, objetivos, etapas, entregáveis, cronograma, três pacotes, investimento, formas de pagamento e aceite. Uma proposta que vende sozinha.</p></div>
-      </article>
-      <article class="doc">
-        <div class="thumb"><img src="/projetofechado/img/tabela-1.jpg" alt="Tabela de preços" loading="lazy"></div>
-        <div class="body"><div class="meta">TABELA DE PREÇOS<span class="num">1 página</span></div><p>Seus pacotes e serviços adicionais numa página clara, para ancorar valor desde o primeiro contato.</p></div>
-      </article>
-      <article class="doc">
-        <div class="thumb"><img src="/projetofechado/img/contrato-1.jpg" alt="Contrato de prestação de serviços" loading="lazy"></div>
-        <div class="body"><div class="meta">CONTRATO<span class="num">4 páginas</span></div><p>Objeto, etapas, prazos, pagamento, revisões, direitos de uso e assinaturas. Chega de retrabalho sem limite.</p></div>
-      </article>
-      <article class="doc">
-        <div class="thumb"><img src="/projetofechado/img/recibo-1.jpg" alt="Recibo de pagamento" loading="lazy"></div>
-        <div class="body"><div class="meta">RECIBO<span class="num">2 páginas</span></div><p>Comprovante de entrada e quitação, com a mesma cara do resto do projeto.</p></div>
-      </article>
-      <article class="doc">
-        <div class="thumb"><img src="/projetofechado/img/briefing-1.jpg" alt="Briefing de marca" loading="lazy"></div>
-        <div class="body"><div class="meta">BRIEFING DE MARCA<span class="num">7 páginas</span></div><p>As perguntas que orientam pesquisa, estratégia e cada decisão visual.</p></div>
-      </article>
-      <article class="doc">
-        <div class="thumb"><img src="/projetofechado/img/termo-1.jpg" alt="Termo de aceite e entrega" loading="lazy"></div>
-        <div class="body"><div class="meta">TERMO DE ACEITE<span class="num">2 páginas</span></div><p>Formaliza a aprovação final e a entrega dos arquivos. O projeto fecha de verdade.</p></div>
-      </article>
-      <article class="doc wide">
-        <div class="thumb"><img src="/projetofechado/img/pesquisa-1.jpg" alt="Pesquisa de satisfação" loading="lazy" style="width:34%"><img src="/projetofechado/img/briefing-2.jpg" alt="" loading="lazy" style="width:34%"></div>
-        <div class="body"><div class="meta">PESQUISA DE SATISFAÇÃO<span class="num">2 páginas</span></div><h3>Termine o projeto com um depoimento na mão</h3><p>Colete feedback estruturado e transforme cada cliente satisfeito em prova social para o próximo.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- PROPOSTA GALERIA -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill lime">Por dentro da proposta</span></div>
-    <h2 class="reveal">15 páginas pensadas<br><span class="g">para o cliente dizer sim.</span></h2>
-    <div class="gallery reveal">
-      <img src="/projetofechado/img/proposta-02.jpg" alt="Página de abertura da proposta" loading="lazy">
-      <img src="/projetofechado/img/proposta-06.jpg" alt="Página de processo" loading="lazy">
-      <img src="/projetofechado/img/proposta-07.jpg" alt="Página de pacotes" loading="lazy">
-      <img src="/projetofechado/img/proposta-12.jpg" alt="Página de investimento" loading="lazy">
-      <img src="/projetofechado/img/proposta-13.jpg" alt="Página de próximos passos" loading="lazy">
-      <img src="/projetofechado/img/proposta-15.jpg" alt="Página de encerramento" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<!-- FORMATOS -->
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="formats">
-      <div class="fmt reveal"><span class="ic">AI</span><h3>100% editável no Illustrator</h3><p>Textos vivos, vetores limpos, uma prancheta por página. Troque cores, fonte e logo em minutos.</p></div>
-      <div class="fmt reveal"><span class="ic">PDF</span><h3>PDF interativo do kit</h3><p>Visualize os 7 documentos num só arquivo, com sumário clicável que leva direto a cada um.</p></div>
-      <div class="fmt reveal"><span class="ic">∞</span><h3>Use em quantos projetos quiser</h3><p>Compre uma vez e use com todos os seus clientes. O acesso fica na sua área de membros.</p></div>
-    </div>
-  </div>
-</section>
-
-
-<!-- CONTA -->
-<section class="white">
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill">Faça a conta</span></div>
-    <h2 class="reveal">Um projeto fechado<br><span class="g">paga o kit muitas vezes.</span></h2>
-    <div class="math">
-      <div class="big reveal"><span class="n">86×</span><p>Um único projeto de R$ 6.900 (o pacote de entrada da tabela do kit) paga o investimento 86 vezes.</p></div>
-      <div class="list reveal">
-        <div><span>Montar proposta, contrato e briefing do zero</span><b>horas de trabalho</b></div>
-        <div><span>Diagramar 7 documentos com padrão de agência</span><b>mais horas ainda</b></div>
-        <div><span>Perder um cliente por parecer amador</span><b>o projeto inteiro</b></div>
-        <div><span>Kit Projeto Fechado</span><b class="l" style="color:#0a0a0a;background:#aaff00;padding:2px 10px;border-radius:999px">R$ 79,90</b></div>
+    <div class="bonus" data-sc-in>
+      <div>
+        <span class="lab">Bônus no checkout · + R$ 29,90</span>
+        <h3>A apresentação vem como bônus. Marque a caixa antes de pagar.</h3>
+        <p>Na página de pagamento aparece a oferta do bônus. Por mais R$ 29,90 você leva, também em .ai editável:</p>
+        <ul><li>Apresentação de marca, 56 páginas e 7 capítulos</li><li>Manual da marca completo, 33 páginas</li><li>Manual da marca essencial, 16 páginas</li><li>Kit de boas-vindas para o cliente, 9 páginas</li></ul>
+      </div>
+      <div class="bonus__imgs">
+        <img src="/projetofechado/img/ap-36-nami.webp" width="1600" height="900" alt="Página do logotipo com a marca NAMI" loading="lazy">
+        <img src="/projetofechado/img/manual-completo.webp" width="1200" height="675" alt="Capa do manual da marca completo" loading="lazy">
+        <img src="/projetofechado/img/boasvindas.webp" width="1200" height="675" alt="Capa do kit de boas-vindas" loading="lazy">
       </div>
     </div>
   </div>
 </section>
 
-<!-- SOBRE -->
-<section>
-  <div class="wrap about">
-    <!-- Troque este bloco pela sua foto: <img src="/projetofechado/img/diego.jpg" alt="Diego Vieira" style="border-radius:22px"> -->
-    <div class="photo reveal"><img src="/projetofechado/img/diego.jpg" alt="Diego Vieira, fundador da DIVIMO" loading="lazy"></div>
-    <div class="reveal">
-      <div class="eyebrow"><span class="pill lime">Quem criou</span></div>
-      <h2>Diego Vieira<br><span class="g">DIVIMO</span></h2>
-      <div class="stats">
-        <div class="stat"><b>20</b><span>anos unindo marcas às pessoas</span></div>
-        <div class="stat"><b>200+</b><span>marcas criadas</span></div>
-        <div class="stat"><b>2007</b><span>início da carreira</span></div>
-      </div>
-      <p class="lead">Diretor de arte há 20 anos, com passagem por grandes agências de Brasília. Hoje toca a DIVIMO, seu estúdio de branding, e abre aqui os documentos que usa no dia a dia.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PARA QUEM -->
-<section class="light">
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill">Para quem é</span></div>
-    <h2 class="reveal">Feito para quem<br><span class="g">quer cobrar mais.</span></h2>
+<!-- IV · QUEM FEZ -->
+<section id="iv" class="chap paper" data-folio="IV|Quem fez" data-ground="light">
+  <div class="w">
+    <header class="chap__head" data-sc-in data-sc-stagger="60">
+      <span class="chap__no">CAPÍTULO IV</span>
+      <div><h2>O processo de um estúdio, limpo para você usar.</h2></div>
+    </header>
     <div class="who">
-      <div class="yes reveal"><h3>É para você se</h3><ul>
+      <div class="who__card"><div id="pcard"></div></div>
+      <div class="who__text" data-sc-in data-sc-stagger="60">
+        <p>Comecei em 2007 como diretor de arte. Passei por agências em Brasília atendendo ministérios, Burger King e Samsung, e depois fundei a DIVIMO.</p>
+        <p>Esses documentos são os mesmos que o estúdio usa para fechar e entregar projetos. Tirei a minha marca, organizei em Illustrator e deixei pronto para receber a sua.</p>
+        <div class="stats">
+          <div><span class="big num"><span data-sc-count="0 20">20</span><small> anos</small></span><p>unindo marcas às pessoas</p></div>
+          <div><span class="big num"><span data-sc-count="0 200">200</span><small>+</small></span><p>marcas criadas</p></div>
+        </div>
+        <div class="vsl"><video src="/projetofechado/vid/vsl.mp4" poster="/projetofechado/img/vsl-poster.jpg" controls playsinline preload="none"></video></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- V · A OFERTA -->
+<section id="v" class="chap ink" data-folio="V|A oferta" data-ground="dark">
+  <div class="w">
+    <header class="chap__head" data-sc-in data-sc-stagger="60">
+      <span class="chap__no">CAPÍTULO V</span>
+      <div><h2>Um projeto fechado paga o kit dezenas de vezes.</h2></div>
+    </header>
+    <div class="offer">
+      <div data-sc-in data-sc-stagger="40">
+        <ul class="inc">
+          <li>Tabela de pacotes <span>1 pág · .ai</span></li>
+          <li>Proposta comercial <span>15 págs · .ai</span></li>
+          <li>Contrato de prestação de serviços <span>4 págs · .ai</span></li>
+          <li>Recibo de pagamento <span>2 págs · .ai</span></li>
+          <li>Briefing de marca <span>7 págs · .ai</span></li>
+          <li>Termo de aceite e entrega <span>2 págs · .ai</span></li>
+          <li>Pesquisa de satisfação <span>2 págs · .ai</span></li>
+          <li>PDF interativo com sumário clicável <span>PDF</span></li>
+          <li class="b">Bônus: apresentação + manuais + boas-vindas <span>+ R$ 29,90</span></li>
+        </ul>
+      </div>
+      <aside class="price" data-sc-in>
+        <span class="lab">Kit Projeto Fechado</span>
+        <div class="val num"><small>R$</small>79,90</div>
+        <p class="inst">ou em até 12x no cartão · Pix · boleto</p>
+        <a class="buy runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="note"><b>Não esqueça o bônus:</b> no checkout, marque a apresentação de marca de 56 páginas, os manuais e o kit de boas-vindas por + R$ 29,90.</p>
+        <div class="guar"><i>7</i><span>Dias de garantia. Abra, edite, teste com um cliente. Se não for para você, a Hotmart devolve 100%.</span></div>
+      </aside>
+    </div>
+
+    <div class="fit" data-sc-in data-sc-stagger="60">
+      <div class="yes"><h3>É para você se</h3><ul>
         <li>Você é designer, freelancer ou tem um estúdio de branding</li>
         <li>Quer apresentar projetos com padrão de agência</li>
         <li>Quer parar de montar proposta e contrato do zero a cada cliente</li>
-        <li>Usa ou tem acesso ao Adobe Illustrator</li>
-      </ul></div>
-      <div class="no reveal"><h3>Não é para você se</h3><ul>
+        <li>Usa ou tem acesso ao Adobe Illustrator</li></ul></div>
+      <div class="no"><h3>Não é para você se</h3><ul>
         <li>Procura modelos para editar no Canva ou no Figma</li>
         <li>Quer um curso de design ou de identidade visual</li>
-        <li>Não pretende personalizar os documentos com a sua marca</li>
-      </ul></div>
+        <li>Não pretende personalizar os documentos com a sua marca</li></ul></div>
     </div>
-  </div>
-</section>
 
-<!-- OFERTA -->
-<section id="oferta">
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill lime">Oferta</span></div>
-    <h2 class="reveal">Kit Projeto Fechado.<br><span class="g">Acesso imediato.</span></h2>
-    <div class="offer">
-      <div class="card reveal">
-        <h3>Você recebe</h3>
-        <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4"><circle cx="12" cy="12" r="10" fill="#aaff00" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Tabela de preços (.ai)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4"><circle cx="12" cy="12" r="10" fill="#aaff00" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Proposta comercial de 15 páginas (.ai)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4"><circle cx="12" cy="12" r="10" fill="#aaff00" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Contrato de prestação de serviços (.ai)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4"><circle cx="12" cy="12" r="10" fill="#aaff00" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Recibo de pagamento (.ai)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4"><circle cx="12" cy="12" r="10" fill="#aaff00" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Briefing de marca (.ai)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4"><circle cx="12" cy="12" r="10" fill="#aaff00" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Termo de aceite e entrega (.ai)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4"><circle cx="12" cy="12" r="10" fill="#aaff00" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Pesquisa de satisfação (.ai)</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.4"><circle cx="12" cy="12" r="10" fill="#aaff00" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>PDF interativo com sumário clicável</li>
-        </ul>
-      </div>
-      <div class="pricebox reveal">
-        <div>
-          <p class="from">Tudo isso por</p>
-          <div class="val"><small>R$</small>79,90</div>
-          <p class="inst">ou em até 12x no cartão · Pix · boleto</p>
-        </div>
-        <a class="btn" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10">Quero meu kit agora
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="bump" href="#apresentacao" style="text-decoration:none"><img src="/projetofechado/img/ap-01.jpg" alt="" loading="lazy"><span><b style="color:#aaff00">Não esqueça o bônus no checkout:</b> a Apresentação de marca de 56 páginas + Manuais + Kit de boas-vindas por + R$ 29,90.</span></a>
-        <div class="trust" style="margin-top:0">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="#aaff00" stroke-width="2.4"><path d="M5 12l4 4L19 6"/></svg>Acesso imediato</span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="#aaff00" stroke-width="2.4"><path d="M5 12l4 4L19 6"/></svg>Compra segura Hotmart</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- GARANTIA -->
-<section class="white">
-  <div class="wrap guar">
-    <div class="seal reveal"><b>7</b><span>dias de<br>garantia</span></div>
-    <div class="reveal">
-      <h2>Risco zero<br><span class="g">para você.</span></h2>
-      <p class="lead" style="margin-top:20px">Abra os arquivos, edite, teste com um cliente. Se em até 7 dias achar que o kit não é para você, peça o reembolso direto pela Hotmart e recebe 100% do valor de volta. Sem perguntas.</p>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="light">
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill">Perguntas frequentes</span></div>
-    <h2 class="reveal">Ainda com dúvida?</h2>
     <div class="faq">
-      <details><summary>Como pego a Apresentação de marca?<i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M12 4v16M4 12h16"/></svg></i></summary><p>Ela vem no bônus que aparece na página de pagamento. Basta marcar a caixa do bônus antes de finalizar a compra: por + R$ 29,90 você leva a Apresentação de marca, os Manuais da marca e o Kit de boas-vindas, todos em .ai editável.</p></details>
-      <details><summary>Preciso ter o Adobe Illustrator?<i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M12 4v16M4 12h16"/></svg></i></summary><p>Sim. Os arquivos editáveis são .ai. O PDF interativo serve para visualizar o kit completo, mas a edição é feita no Illustrator.</p></details>
-      <details><summary>Qual fonte os arquivos usam?<i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M12 4v16M4 12h16"/></svg></i></summary><p>Manrope, uma fonte gratuita do Google Fonts. O link para baixar está na primeira aula da área de membros.</p></details>
-      <details><summary>Funciona no Canva ou no Figma?<i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M12 4v16M4 12h16"/></svg></i></summary><p>Não. Nesta versão os modelos são entregues em Illustrator (.ai) e PDF.</p></details>
-      <details><summary>Como recebo os arquivos?<i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M12 4v16M4 12h16"/></svg></i></summary><p>Assim que o pagamento é aprovado, você recebe por e-mail o acesso à área de membros da Hotmart, com um módulo para cada documento e um ZIP com o kit completo.</p></details>
-      <details><summary>Posso usar com quantos clientes quiser?<i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M12 4v16M4 12h16"/></svg></i></summary><p>Sim. Use em todos os seus projetos. Só não é permitido revender ou distribuir os modelos.</p></details>
-      <details><summary>O contrato tem validade jurídica?<i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M12 4v16M4 12h16"/></svg></i></summary><p>Os textos são modelos de referência baseados na minha prática. Recomendo revisar o contrato e os termos com um advogado antes de usar com os seus clientes.</p></details>
-      <details><summary>E se eu não gostar?<i><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M12 4v16M4 12h16"/></svg></i></summary><p>Você tem 7 dias de garantia. Peça o reembolso pela Hotmart e recebe o valor integral de volta.</p></details>
+      <h3>Dúvidas</h3>
+      <div>
+        <details><summary>Como pego a apresentação de marca?</summary><p>Ela vem no bônus que aparece na página de pagamento. Marque a caixa do bônus antes de finalizar: por + R$ 29,90 você leva a apresentação, os manuais da marca e o kit de boas-vindas, todos em .ai editável.</p></details>
+        <details><summary>Preciso ter o Adobe Illustrator?</summary><p>Sim. Os arquivos editáveis são .ai. O PDF interativo serve para visualizar o kit completo, mas a edição é feita no Illustrator.</p></details>
+        <details><summary>Qual fonte os arquivos usam?</summary><p>Manrope, uma fonte gratuita do Google Fonts. O link para baixar está na primeira aula da área de membros.</p></details>
+        <details><summary>Funciona no Canva ou no Figma?</summary><p>Não. Nesta versão os modelos são entregues em Illustrator (.ai) e PDF.</p></details>
+        <details><summary>Como recebo os arquivos?</summary><p>Assim que o pagamento é aprovado, você recebe por e-mail o acesso à área de membros da Hotmart, com um módulo para cada documento e um ZIP com o kit completo.</p></details>
+        <details><summary>Posso usar com quantos clientes quiser?</summary><p>Sim. Use em todos os seus projetos. Só não é permitido revender ou distribuir os modelos.</p></details>
+        <details><summary>O contrato tem validade jurídica?</summary><p>Os textos são modelos de referência baseados na minha prática. Recomendo revisar o contrato e os termos com um advogado antes de usar com os seus clientes.</p></details>
+        <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso pela Hotmart e recebe o valor integral de volta.</p></details>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- FINAL -->
-<section class="final">
-  <div class="wrap">
-    <div class="eyebrow"><span class="pill lime">Última chamada</span></div>
-    <h2>Seu próximo projeto<br><span class="l">já começa fechado.</span></h2>
-    <div class="hero-cta">
-      <a class="btn" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10">Quero o Kit Projeto Fechado
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <span class="price-tag"><b>R$ 79,90</b> · acesso imediato · 7 dias de garantia</span>
-    </div>
+<!-- COLOFÃO -->
+<section class="colo paper" data-folio="—|Colofão" data-ground="light">
+  <div class="w" data-sc-in data-sc-stagger="80">
+    <h2>Seu próximo projeto já começa fechado.</h2>
+    <p class="colo__cta">Oito documentos, a sua marca em cada um, por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o Kit Projeto Fechado&nbsp;→</a></p>
   </div>
+  <footer class="w colo__foot">
+    <img class="logo logo--dark" src="/projetofechado/img/divimo-logo.png" width="750" height="346" alt="DIVIMO">
+    <span>© 2027 DIVIMO · Kit Projeto Fechado · Diego Vieira</span>
+    <span>Projeto de exemplo: NAMI Empreendimentos, identidade criada pela DIVIMO</span>
+    <span>Pagamento processado pela Hotmart</span>
+  </footer>
 </section>
 
-<footer><div class="wrap"><span>© 2026 DIVIMO · Kit Projeto Fechado</span><span>Pagamento processado pela Hotmart</span></div></footer>
+</main>
 
-<div class="mcta"><a class="btn" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10">Quero o kit · R$ 79,90</a></div>
-
+<script src="/projetofechado/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="/projetofechado/techtext.js"></script>
+<script>
+(function () {
+  var host = document.getElementById('tt');
+  var base = {
+    fontFamily: 'Manrope, system-ui, sans-serif',
+    fontWeight: 600, fontSize: 200,
+    color: '#F4F4F1', accentColor: '#AAFF00',
+    reveal: 'letter', dashLength: 4, dashGap: 2, specks: 15,
+    intro: 'none', introDuration: 2, clickKick: true, guides: false
+  };
+  // no celular a frase quebra em duas linhas para as letras ficarem grandes
+  var lines = matchMedia('(max-width: 860px)').matches ? ['Projeto', 'fechado.'] : ['Projeto fechado.'];
+  lines.forEach(function (t) {
+    var el = document.createElement('div');
+    el.style.position = 'relative';
+    host.appendChild(el);
+    TechText.mount(el, Object.assign({}, base, { text: t, align: lines.length > 1 ? 'left' : 'center' }, lines.length > 1 ? { fontSize: Math.floor(innerWidth * 0.22) } : {}));
+  });
+})();
+</script>
+<script src="/projetofechado/profilecard.js"></script>
+<script>
+ProfileCard.mount(document.getElementById('pcard'), {
+  name: 'Diego Vieira',
+  title: 'Diretor de criação · fundador da DIVIMO',
+  handle: 'DIVIMO Studio',
+  status: 'Criando marcas desde 2007',
+  statusColor: '#AAFF00',
+  contactText: 'Quero o kit',
+  contactHref: 'https://pay.hotmart.com/H108542248Y?checkoutMode=10',
+  avatarUrl: '/projetofechado/img/diego.jpg',
+  holo: 0.8, glare: 0.5, tiltStrength: 12, parallax: 8, radius: 16,
+  enableTilt: true, intro: true, showUserInfo: true, theme: 'dark'
+});
+</script>
 <script>
 (function(){
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
-  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
+  /* ---- folio: chapter in the margin, ink follows the ground ---- */
+  var secs=[].slice.call(document.querySelectorAll('[data-folio]'));
+  var fn=document.getElementById('fn'),ft=document.getElementById('ft'),mt=document.getElementById('mt'),cur=null;
+  function folio(){
+    var mid=innerHeight*0.5,hit=secs[0];
+    for(var i=0;i<secs.length;i++){var r=secs[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){hit=secs[i];break;}}
+    // the mark/cta sit at the top edge: colour them by what is under the top
+    var top=secs[0];for(var j=0;j<secs.length;j++){var q=secs[j].getBoundingClientRect();if(q.top<=40&&q.bottom>40){top=secs[j];break;}}
+    document.body.setAttribute('data-ground',top.getAttribute('data-ground'));
+    document.body.setAttribute('data-mid',hit.getAttribute('data-ground'));
+    if(hit!==cur){cur=hit;var f=hit.getAttribute('data-folio').split('|');fn.textContent=f[0];ft.textContent=f[1];mt.textContent=(f[0]!=='—'?f[0]+' · ':'')+f[1];document.querySelector('.folio--page').classList.toggle('off',f[0]==='—');}
+  }
+
+  /* ---- signature: the template page becomes NAMI under the hand ---- */
+  var S=[
+    ['01','Capa','O nome do cliente na primeira página','Antes de qualquer imagem, ele já sente que a marca é dele.'],
+    ['29','Cap. 04 · A alma da marca','Moodboard','Luz, textura e tom combinados antes do primeiro traço.'],
+    ['34','Cap. 05 · Da ideia à forma','Construção do logotipo','O módulo explica as proporções. Proporção vira argumento.'],
+    ['36','Cap. 05 · Da ideia à forma','Logotipo principal','A assinatura isolada, com o respiro que ela merece.'],
+    ['44','Cap. 06 · O sistema','Paleta de cores','HEX, CMYK e Pantone em cada cor. Pronta para a gráfica.'],
+    ['46','Cap. 06 · O sistema','Família tipográfica','A fonte, os pesos e o motivo da escolha.'],
+    ['49','Cap. 06 · O sistema','Direção fotográfica','Luz, tom e enquadramento. A marca passa a ter um olhar.'],
+    ['51','Cap. 07 · A marca viva','Papelaria institucional','Cartão, papel timbrado e envelope já aplicados.'],
+    ['53','Cap. 07 · A marca viva','Experiência física','A marca no mundo. É nesta página que o cliente diz sim.']
+  ];
+  var deck=document.getElementById('iii'),frame=document.getElementById('frame');
+  var A=document.getElementById('dk-a'),B=document.getElementById('dk-b');
+  var ch=document.getElementById('dk-ch'),pg=document.getElementById('dk-pg'),t=document.getElementById('dk-t'),d=document.getElementById('dk-d');
+  var steps=document.getElementById('dk-steps');
+  S.forEach(function(){steps.appendChild(document.createElement('i'));});
+  var bars=[].slice.call(steps.children);
+  // warm the cache so a hard cut never shows an empty frame
+  S.forEach(function(s){[ '/projetofechado/img/ap-'+s[0]+'.webp','/projetofechado/img/ap-'+s[0]+'-nami.webp'].forEach(function(u){var im=new Image();im.decoding='async';im.src=u;});});
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var idx=-1,xs=0;
+  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+  function deckTick(){
+    var p=parseFloat(deck.style.getPropertyValue('--sc-p'))||0;
+    var n=S.length,f=Math.min(p*n,n-1e-4),i=Math.floor(f),l=f-i;
+    if(i!==idx){idx=i;var s=S[i];
+      A.src='/projetofechado/img/ap-'+s[0]+'.webp';B.src='/projetofechado/img/ap-'+s[0]+'-nami.webp';
+      ch.textContent=s[1];pg.textContent=s[0];t.textContent=s[2];d.textContent=s[3];}
+    // hold the template, sweep, hold the result
+    var k=Math.min(1,Math.max(0,(l-.16)/.6));
+    var x=RM?(k>.5?100:0):ease(k)*100;
+    frame.style.setProperty('--x',x.toFixed(2)+'%');
+    frame.style.setProperty('--so',(x>0.5&&x<99.5)?1:0);
+    frame.style.setProperty('--ta',Math.min(1,x/30).toFixed(2));
+    frame.style.setProperty('--tb',Math.min(1,(100-x)/30).toFixed(2));
+    bars.forEach(function(b,j){b.style.setProperty('--f',j<i?1:(j===i?(x/100).toFixed(3):0));});
+  }
+
+
+  /* ---- abertura: chat vira proposta ---- */
+  var hero=document.getElementById('hero');
+  var chat=hero.querySelector('.chat'),capA=hero.querySelector('.cap--a'),capB=hero.querySelector('.cap--b');
+  var P1=hero.querySelector('.pg--1'),P7=hero.querySelector('.pg--7'),P9=hero.querySelector('.pg--9');
+  function seg(p,a,b){return Math.min(1,Math.max(0,(p-a)/(b-a)));}
+  function eo(x){return 1-Math.pow(1-x,3);}
+  function ioe(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+  function place(el,x,y,r,s,o,z){el.style.transform='translate('+x+'%,'+y+'%) rotate('+r+'deg) scale('+s+')';el.style.opacity=o;if(z!=null)el.style.zIndex=z;}
+  function heroTick(){
+    var p=parseFloat(hero.style.getPropertyValue('--sc-p'))||0;
+    hero.classList.toggle('struck',p>0.06);
+    var a=ioe(seg(p,.10,.42));                 // chat sai
+    var vis=chat.parentNode,fit=Math.min(1,(vis.clientHeight*0.96)/Math.max(chat.offsetHeight,1));
+    chat.style.transform='translateY('+(-a*18)+'%) rotate('+(-a*7)+'deg) scale('+((1-a*.42)*fit).toFixed(3)+')';
+    chat.style.opacity=(1-seg(p,.22,.42)).toFixed(3);
+    var b=eo(seg(p,.18,.50));                 // capa da proposta entra
+    var c=ioe(seg(p,.52,.86));                 // as paginas abrem em leque
+    place(P1, -c*20, 40*(1-b)+c*6, 4*(1-b)-c*8, (.82+.18*b)*(1-c*.2), b.toFixed(3), 3);
+    place(P9, c*20, -c*16, c*7, .78, (c*.95).toFixed(3), 2);
+    place(P7, c*12, 30*(1-c)+c*14, 5*(1-c)-c*1, .84+c*.12, c.toFixed(3), 4);
+    var k=seg(p,.30,.46);
+    capA.style.opacity=(1-k).toFixed(3);capB.style.opacity=k.toFixed(3);
+  }
+
+  /* ---- simple wipe for the media column ---- */
+  if('IntersectionObserver' in window&&!RM){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});
+    document.querySelectorAll('.wipe').forEach(function(el){io.observe(el);});
+  } else document.querySelectorAll('.wipe').forEach(function(el){el.classList.add('on');});
+
+  var raf=0;function loop(){raf=0;folio();deckTick();}
+  function req(){if(!raf)raf=requestAnimationFrame(loop);}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  (function spin(){deckTick();heroTick();requestAnimationFrame(spin);})();
+  folio();
 })();
-</script>
-<script>
-(function(){
-var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var top=document.querySelector('.top');
-function onTop(){top.classList.toggle('scrolled',scrollY>40)}
-addEventListener('scroll',onTop,{passive:true});onTop();
-if(RM)return;
-/* palavras sobem uma a uma nos titulos */
-function split(el){var n=0;(function walk(node){[].slice.call(node.childNodes).forEach(function(c){
- if(c.nodeType===3){var parts=c.textContent.split(/(\s+)/);var f=document.createDocumentFragment();
-  parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return;}
-   var w=document.createElement('span');w.className='wl';var i=document.createElement('i');i.textContent=p;i.style.setProperty('--d',n++);w.appendChild(i);f.appendChild(w);});
-  c.parentNode.replaceChild(f,c);}
- else if(c.nodeType===1&&c.tagName!=='BR'&&c.tagName!=='svg')walk(c);});})(el);}
-var hs=document.querySelectorAll('h1,h2');hs.forEach(split);
-/* grupos em cascata */
-document.querySelectorAll('.slides,.chapters,.tools,.bonus-more,.docs,.gal,.formats,.stats').forEach(function(g){g.classList.add('stg');g.classList.remove('reveal');[].slice.call(g.children).forEach(function(c,i){c.style.setProperty('--i',i)})});
-var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add(x.target.matches('h1,h2')?'words-in':'in');io.unobserve(x.target)}})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
-hs.forEach(function(h){io.observe(h)});document.querySelectorAll('.stg').forEach(function(g){io.observe(g)});
-/* secoes claras crescem de cartao arredondado para tela cheia */
-var secs=[].slice.call(document.querySelectorAll('section.light,section.white,section.bonus'));
-var tick=false;function upd(){tick=false;var vh=innerHeight,vw=innerWidth;secs.forEach(function(s){var r=s.getBoundingClientRect();
- var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.6)));var e=1-Math.pow(1-p,3);
- s.style.setProperty('--ci',((1-e)*Math.min(64,vw*.05)).toFixed(1)+'px');s.style.setProperty('--cr',(12+(1-e)*36).toFixed(1)+'px');});}
-addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();
-})();
-</script>
-<script>
-(function(){var v=document.getElementById('vsl');if(!v)return;var SRC="/projetofechado/vid/vsl.mp4",POS="/projetofechado/img/vsl-poster.jpg";
-function make(muted){if(v.querySelector('video'))return v.querySelector('video');
-v.innerHTML='<video src="'+SRC+'" poster="'+POS+'" controls playsinline preload="auto"'+(muted?' muted':'')+'></video>';v.style.cursor='default';v.removeAttribute('role');var vid=v.querySelector('video');
-if(muted){var b=document.createElement('button');b.className='unmute';b.innerHTML='<span>&#128266;</span> Clique para ouvir';v.appendChild(b);
-var go=function(e){e&&e.stopPropagation();vid.muted=false;vid.currentTime=0;vid.play();b.remove();};b.addEventListener('click',go);
-vid.addEventListener('volumechange',function(){if(!vid.muted&&b.parentNode)b.remove();});}
-var p=vid.play();if(p&&p.catch)p.catch(function(){});return vid;}
-v.addEventListener('click',function(){if(!v.querySelector('video'))make(false);});
-v.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!v.querySelector('video')){e.preventDefault();make(false)}});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&x.intersectionRatio>=.5){io.disconnect();if(!v.querySelector('video'))make(true);}})},{threshold:[.5]});io.observe(v);}
-})();
-</script>
-<script>
-(function(){document.querySelectorAll('a[href^="#"]').forEach(function(a){var id=a.getAttribute('href');if(id.length<2)return;a.addEventListener('click',function(e){var t=document.querySelector(id);if(!t)return;e.preventDefault();
-document.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'});
-var go=function(b){var y=t.getBoundingClientRect().top+window.pageYOffset-90;window.scrollTo({top:y,behavior:b})};
-go('smooth');[700,1300,2000].forEach(function(ms){setTimeout(function(){if(Math.abs(t.getBoundingClientRect().top-90)>30)go('smooth')},ms)});
-history.replaceState(null,'',id);});});})();
 </script>
 </body>
 </html>
