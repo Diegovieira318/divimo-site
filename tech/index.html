@@ -87,8 +87,8 @@ body::after {
 }
 .ghost::after { content: "↓"; }
 @media (hover: hover) and (pointer: fine) {
-  .cta:hover { background: #fff; } .cta--dark:hover { background: var(--lift); } .cta:hover::after { translate: 2px 0; }
-  .ghost:hover { border-color: var(--chalk); color: var(--chalk); }
+  .cta:hover { background: #fff; } .cta--dark:hover { background: #2a2a2a; } .cta:hover::after { translate: 2px 0; }
+  .ghost:hover { border-color: currentColor; background: var(--lift); }
 }
 
 /* ---------------------------------------------------------------- top bar */
