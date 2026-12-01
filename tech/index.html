@@ -6,7 +6,11 @@
 <title>DIVIMO /tech · Changelog de 10 anos de design para empresas de software</title>
 <meta name="description" content="Dez anos de design para empresas de software: SetaDigital, Linx, Stone, TOTVS e Prisma. O cliente mudou de dono três vezes. O designer continuou o mesmo.">
 <link rel="canonical" href="https://divimo.com.br/tech">
+<link rel="alternate" hreflang="pt-BR" href="https://divimo.com.br/tech">
+<link rel="alternate" hreflang="en" href="https://divimo.com.br/tech/en">
+<link rel="alternate" hreflang="x-default" href="https://divimo.com.br/tech">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://divimo.com.br/tech">
 <meta property="og:title" content="DIVIMO /tech · O cliente mudou de dono três vezes. O designer continuou o mesmo.">
 <meta property="og:description" content="Dez anos de design para empresas de software: SetaDigital, Linx, Stone, TOTVS e Prisma, contados versão por versão.">
@@ -113,6 +117,12 @@ body::after {
 .versions + .who { margin-left: 0; }
 @media (max-width: 1079px) { .versions + .who { margin-left: auto; } }
 .owner { color: var(--bone); display: inline-block; }
+.lang {
+  flex: none; font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase;
+  color: var(--granite); text-decoration: none; padding: 0.55rem 0.6rem; border: 1px solid var(--lift); border-radius: 3px;
+  transition: color 160ms var(--ease), border-color 160ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) { .lang:hover { color: var(--bone); border-color: var(--stroke); } }
 .bar .cta { flex: none; }
 @media (max-width: 560px) { .bar .w { gap: 0.75rem; } .brand img { width: 4.6rem; } .brand span, .who__k { display: none; } .bar .cta { padding: 0 0.7rem; } }
 
@@ -396,6 +406,7 @@ body::after {
       <a href="#conversar" data-nav="conversar" title="Sua empresa">v5.0</a>
     </nav>
     <p class="who"><i class="pulse" aria-hidden="true"></i><span class="who__k">Cliente: </span><span class="owner" data-owner-out>SetaDigital</span></p>
+    <a class="lang" href="/tech/en" hreflang="en" lang="en" title="English version">EN</a>
     <a class="cta" href="https://wa.me/5545999309292" data-wa>Vamos conversar</a>
   </div>
 </header>
