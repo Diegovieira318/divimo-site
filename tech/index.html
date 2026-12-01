@@ -89,8 +89,6 @@ img, video { display: block; max-width: 100%; }
 .versions + .who { margin-left: 0; }
 @media (max-width: 1079px) { .versions + .who { margin-left: auto; } }
 .owner { color: var(--bone); display: inline-block; }
-.owner.flip { animation: flip 320ms steps(6, end); }
-@keyframes flip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .bar .cta { flex: none; }
 @media (max-width: 560px) { .bar .w { gap: 0.75rem; } .brand img { width: 4.6rem; } .brand span, .who__k { display: none; } .bar .cta { padding: 0 0.7rem; } }
 
@@ -207,6 +205,7 @@ img, video { display: block; max-width: 100%; }
 .lead__copy { display: grid; gap: 1rem; } .lead__copy p { color: var(--granite); max-width: 40ch; }
 .reel--art { margin-top: 2.5rem; }
 .reel--art .piece { width: min(20rem, 78vw); display: grid; gap: 0.8rem; }
+.art:not(.a-video) { cursor: default; user-select: none; }
 .art { aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; position: relative; display: grid; }
 .a-video { aspect-ratio: 16 / 9; background: #000; }
 .a-video video { width: 100%; height: 100%; object-fit: cover; }
@@ -221,7 +220,7 @@ img, video { display: block; max-width: 100%; }
 .a-mail div { padding: 1.4rem 1.2rem; display: grid; gap: 0.8rem; }
 .a-mail strong { font-weight: 640; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1.04; }
 .a-mail p { font-size: 0.88rem; line-height: 1.5; color: #575756; }
-.a-mail u { justify-self: start; text-decoration: none; background: #FD6546; color: #2A1008; font-weight: 620; font-size: 0.82rem; padding: 0.55rem 0.85rem; border-radius: 4px; }
+.a-mail .mbtn { justify-self: start; text-decoration: none; background: #FD6546; color: #2A1008; font-weight: 620; font-size: 0.82rem; padding: 0.55rem 0.85rem; border-radius: 4px; }
 .a-slide { background: #575756; color: #fff; padding: 1.5rem; align-content: space-between; }
 .a-slide small { font-family: var(--sc-font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #FFC9BA; }
 .a-slide strong { font-weight: 640; font-size: 1.9rem; letter-spacing: -0.035em; line-height: 1; }
@@ -286,6 +285,8 @@ img, video { display: block; max-width: 100%; }
 @keyframes loop { to { transform: translateX(-50%); } }
 .loop img { height: 1.9rem; width: auto; max-width: none; flex: none; }
 .loop img.tall { height: 3rem; }
+.loop img.lc { height: 1.3rem; }
+.loop img.pr { height: 1.55rem; }
 .loop img.xtall { height: 5rem; margin-block: -1.4rem; }
 .loop span { font-size: 1.35rem; letter-spacing: -0.025em; color: var(--bone); white-space: nowrap; }
 .pausebtn { appearance: none; border: 0; background: none; cursor: pointer; margin-top: 1rem; min-height: 2.75rem; padding: 0.4rem 0; font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--granite); text-decoration: underline; text-underline-offset: 0.3em; }
@@ -351,7 +352,6 @@ img, video { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .caixa { height: auto; padding-block: 3rem; } .caixa__stage { position: static; height: auto; padding-top: 0; }
   .loop { overflow-x: auto; } .loop__track, .ring svg { animation: none; }
-  .owner.flip { animation: none; }
 }
 </style>
 </head>
@@ -509,12 +509,12 @@ img, video { display: block; max-width: 100%; }
           <figcaption>Post · Instagram</figcaption>
         </figure>
 <figure class="piece">
-          <div class="art a-mail">
+          <div class="art a-mail" role="img" aria-label="E-mail marketing da Sapati: O que 3 anos de loja ensinaram sobre autoatendimento">
             <header><img src="/tech/assets/sapati-pos.svg" width="1080" height="500" alt="Sapati"><span>Acervo Sapati</span></header>
             <div>
               <strong>O que 3 anos de loja ensinaram sobre autoatendimento</strong>
               <p>O cliente fechava a própria compra no terminal. Funcionou melhor com o público de 20 a 25 anos e nos horários de maior movimento.</p>
-              <u>Ler a lição completa</u>
+              <span class="mbtn" aria-hidden="true">Ler a lição completa</span>
             </div>
           </div>
           <figcaption>E-mail marketing · base de lojistas</figcaption>
@@ -709,19 +709,19 @@ img, video { display: block; max-width: 100%; }
           <img class="xtall" src="/tech/assets/linx-mono-neg.svg" width="948" height="602" alt="Linx">
           <span>Microvix</span>
           <img class="xtall" src="/tech/assets/pluggto-neg.svg" width="1920" height="1350" alt="Plugg.to by TOTVS">
-          <span>Linx Commerce</span>
+          <img class="lc" src="/tech/assets/linxcommerce-neg.png" width="3377" height="374" alt="Linx Commerce">
           <img class="tall" src="/tech/assets/mercadapp-neg.svg" width="1283" height="315" alt="Mercadapp">
           <img src="/tech/assets/stoneco-neg.svg" width="789" height="155" alt="StoneCo">
           <img class="tall" src="/tech/assets/totvs-neg.svg" width="302" height="92" alt="TOTVS">
-          <span>Prisma</span>
+          <img class="pr" src="/tech/assets/prisma-neg.png" width="1846" height="241" alt="Prisma">
           <img class="xtall" src="/tech/assets/linx-mono-neg.svg" width="948" height="602" alt="" aria-hidden="true">
           <span aria-hidden="true">Microvix</span>
           <img class="xtall" src="/tech/assets/pluggto-neg.svg" width="1920" height="1350" alt="" aria-hidden="true">
-          <span aria-hidden="true">Linx Commerce</span>
+          <img class="lc" src="/tech/assets/linxcommerce-neg.png" width="3377" height="374" alt="" aria-hidden="true">
           <img class="tall" src="/tech/assets/mercadapp-neg.svg" width="1283" height="315" alt="" aria-hidden="true">
           <img src="/tech/assets/stoneco-neg.svg" width="789" height="155" alt="" aria-hidden="true">
           <img class="tall" src="/tech/assets/totvs-neg.svg" width="302" height="92" alt="" aria-hidden="true">
-          <span aria-hidden="true">Prisma</span>
+          <img class="pr" src="/tech/assets/prisma-neg.png" width="1846" height="241" alt="" aria-hidden="true">
         </div>
       </div>
       </div>
@@ -910,7 +910,6 @@ img, video { display: block; max-width: 100%; }
     owner = name;
     outs.forEach(function (o) {
       o.textContent = name;
-      o.classList.remove('flip'); void o.offsetWidth; o.classList.add('flip');
     });
   }
 
@@ -1034,9 +1033,10 @@ img, video { display: block; max-width: 100%; }
   var queued = false;
   function tick() {
     queued = false;
-    var mid = innerHeight * 0.5, here = zones[0];
-    zones.forEach(function (z) { if (z.getBoundingClientRect().top <= mid) here = z; });
+    var line = innerHeight * 0.68, here = zones[0];
+    zones.forEach(function (z) { if (z.getBoundingClientRect().top <= line) here = z; });
     if (!reduce) setStep(clamp(Math.floor(progress(caixa) * 5), 0, 4));
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) here = zones[zones.length - 1];
     var name = here.id === 'conversar' ? (typed || 'sua empresa') : (here.dataset.owner || 'SetaDigital');
     setOwner(name);
     var navId = here.dataset.navOf || here.id;
