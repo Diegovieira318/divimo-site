@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIVIMO /tech · Changelog de 10 anos de design para empresas de software</title>
+<meta name="description" content="Dez anos de design para empresas de software: SetaDigital, Linx, Stone, TOTVS e Prisma. O cliente mudou de dono três vezes. O designer continuou o mesmo.">
+<link rel="canonical" href="https://divimo.com.br/tech">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://divimo.com.br/tech">
+<meta property="og:title" content="DIVIMO /tech · O cliente mudou de dono três vezes. O designer continuou o mesmo.">
+<meta property="og:description" content="Dez anos de design para empresas de software: SetaDigital, Linx, Stone, TOTVS e Prisma, contados versão por versão.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23101010'/><rect x='8' y='8' width='7' height='7' fill='%23ee6018'/><rect x='17' y='17' width='7' height='7' fill='%23eeeeee'/></svg>">
+<style>
+@font-face { font-family: "Geist Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/tech/fonts/geist-latin-wght-normal.woff2) format("woff2-variations"); }
+@font-face { font-family: "Geist Mono Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(/tech/fonts/geist-mono-latin-wght-normal.woff2) format("woff2-variations"); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+:root {
+  --canvas: #101010; --lift: #1d1a18; --stroke: #3d3a39; --mid: #4d4947;
+  --granite: #8a8380; --pale: #b8b3b0; --bone: #eeeeee; --chalk: #fafafa;
+  --orange: #ee6018; --green: #a0ca92; --line: #2a2625;
+  --sc-canvas: var(--canvas); --sc-surface: var(--lift);
+  --sc-ink: var(--bone); --sc-ink-soft: var(--granite);
+  --sc-accent: var(--orange); --sc-accent-ink: var(--canvas);
+  --sc-font-display: "Geist Variable", Geist, Inter, system-ui, sans-serif;
+  --sc-font-text: "Geist Variable", Geist, Inter, system-ui, sans-serif;
+  --sc-font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --pad: clamp(1.25rem, 4vw, 3rem);
+  --bar: 4rem;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-padding-top: var(--bar); }
+body { background: var(--canvas); color: var(--bone); font-family: var(--sc-font-text); font-weight: 400; line-height: 1.5; }
+.w { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: var(--pad); }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4, strong, b { font-weight: 400; }
+ol, ul { padding: 0; list-style: none; }
+img, video { display: block; max-width: 100%; }
+.mono, .label, figcaption, .src { font-family: var(--sc-font-mono); font-size: 0.75rem; line-height: 1.35; letter-spacing: -0.02em; text-transform: uppercase; color: var(--granite); }
+.disp { font-family: var(--sc-font-display); font-weight: 400; letter-spacing: -0.04em; line-height: 1; text-wrap: balance; }
+.pulse { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); margin-right: 0.55em; vertical-align: 0.12em; flex: none; }
+
+/* buttons: neutral fills only */
+.cta {
+  display: inline-flex; align-items: center; gap: 0.55em; min-height: 2.75rem; padding: 0 0.95rem;
+  border-radius: 3px; background: var(--chalk); color: var(--canvas);
+  font-size: 0.875rem; font-weight: 400; text-decoration: none; white-space: nowrap;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+.cta::after { content: "→"; transition: translate 160ms var(--ease); }
+.cta--dark { background: var(--canvas); color: var(--bone); }
+.ghost {
+  display: inline-flex; align-items: center; gap: 0.55em; min-height: 2.75rem; padding: 0 0.95rem;
+  border: 1px solid var(--stroke); color: var(--bone); font-size: 0.875rem; text-decoration: none;
+  transition: border-color 160ms var(--ease), color 160ms var(--ease);
+}
+.ghost::after { content: "↓"; }
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover { background: #fff; } .cta--dark:hover { background: var(--lift); } .cta:hover::after { translate: 2px 0; }
+  .ghost:hover { border-color: var(--chalk); color: var(--chalk); }
+}
+
+/* ---------------------------------------------------------------- top bar */
+.bar {
+  position: fixed; z-index: 60; inset: 0 0 auto 0; height: var(--bar);
+  background: var(--canvas); border-bottom: 1px solid var(--lift);
+}
+.bar .w { height: 100%; display: flex; align-items: center; gap: 1rem 1.75rem; }
+.brand { display: flex; align-items: flex-end; gap: 0.3rem; text-decoration: none; flex: none; }
+.brand img { width: 5.4rem; height: auto; }
+.brand span { font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; color: var(--granite); padding-bottom: 0.12rem; }
+.versions { display: none; align-items: center; gap: 0.15rem; margin-right: auto; }
+@media (min-width: 1080px) { .versions { display: flex; } }
+.versions a {
+  font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase;
+  color: var(--granite); text-decoration: none; padding: 0.55rem 0.6rem; border-radius: 3px;
+  transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.versions a[aria-current="true"] { color: var(--bone); background: var(--lift); }
+@media (hover: hover) and (pointer: fine) { .versions a:hover { color: var(--bone); } }
+.who { margin-left: auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--granite); }
+.versions + .who { margin-left: 0; }
+@media (max-width: 1079px) { .versions + .who { margin-left: auto; } }
+.owner { color: var(--bone); display: inline-block; }
+.owner.flip { animation: flip 320ms steps(6, end); }
+@keyframes flip { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.bar .cta { flex: none; }
+@media (max-width: 560px) { .bar .w { gap: 0.75rem; } .brand img { width: 4.6rem; } .brand span, .who__k { display: none; } .bar .cta { padding: 0 0.7rem; } }
+
+/* ------------------------------------------------------------------ hero */
+.hero { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--bar) + 3rem) 4rem; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.hero__copy { display: grid; gap: 1.5rem; }
+.hero h1 { font-size: clamp(2.4rem, 1.2rem + 3.6vw, 4.5rem); max-width: 13ch; color: var(--granite); }
+.hero h1 em { font-style: normal; color: var(--bone); }
+.hero p { max-width: 44ch; color: var(--granite); text-wrap: pretty; }
+.hero__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+.hero__copy > .mono { margin-top: 0.5rem; }
+
+.frame { background: #0d0d0d; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.frame__top { display: flex; align-items: center; gap: 0.75rem; padding: 0.8rem 1rem; border-bottom: 1px solid var(--lift); }
+.frame__top > i { display: flex; gap: 6px; } .frame__top > i::before, .frame__top > i::after, .frame__top > i b { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--stroke); display: block; }
+.frame__top .mono { color: var(--pale); }
+.frame__top .mono:last-child { margin-left: auto; color: var(--granite); }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--lift); }
+.tiles div { padding: 1.25rem 1rem; display: grid; gap: 0.6rem; }
+.tiles div + div { border-left: 1px solid var(--lift); }
+.tiles span { font-family: var(--sc-font-mono); font-size: 0.75rem; line-height: 1.2; letter-spacing: -0.02em; text-transform: uppercase; color: var(--pale); }
+.tiles b { font-size: 2.25rem; line-height: 1; letter-spacing: -0.031em; }
+.tiles .ok b { color: var(--green); }
+.log a { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: 0.75rem; align-items: baseline; padding: 0.7rem 1rem; border-bottom: 1px solid var(--lift); text-decoration: none; color: var(--bone); font-size: 0.875rem; transition: background-color 160ms var(--ease); }
+.log a b, .log a span { font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--granite); }
+.log li:last-child a span { color: var(--orange); }
+@media (hover: hover) and (pointer: fine) { .log a:hover { background: var(--lift); } }
+.frame canvas { display: block; width: 100%; height: 5.5rem; }
+
+/* ------------------------------------------------------------- owners */
+.evs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 1.5rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.ev { display: grid; gap: 0.75rem; align-content: start; }
+.plate { aspect-ratio: 16 / 10; background: #fff; border-radius: 10px; display: grid; place-items: center; margin-bottom: 0.5rem; }
+.plate img { max-width: 70%; max-height: 42%; width: auto; height: auto; }
+.ev .yr { font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--pale); }
+.ev .yr::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); margin-right: 0.55em; vertical-align: 0.12em; }
+.ev h3 { font-size: 1.5rem; letter-spacing: -0.031em; line-height: 1.1; }
+.ev p:last-child { color: var(--granite); font-size: 0.875rem; line-height: 1.43; }
+.sign { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem 2rem; margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--lift); }
+.sign strong { font-size: clamp(1.1rem, 1rem + 0.6vw, 1.5rem); letter-spacing: -0.025em; }
+.sign .mono b:first-of-type { color: var(--orange); } .sign .mono b:last-of-type { color: var(--green); }
+
+/* --------------------------------------------------------------- releases */
+.rel { padding-block: clamp(5rem, 9vw, 7.5rem) clamp(4rem, 7vw, 6rem); border-top: 1px solid var(--lift); }
+.rel--tight { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 0; }
+.rel h2 { font-size: clamp(2rem, 1.2rem + 2.4vw, 2.75rem); letter-spacing: -0.031em; line-height: 1.1; max-width: 22ch; }
+.rel__sub { font-size: clamp(1.4rem, 1.1rem + 1vw, 2.25rem); letter-spacing: -0.031em; line-height: 1.1; max-width: 26ch; text-wrap: balance; }
+.v1__head { display: grid; gap: 1.75rem; }
+.v1__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.ver { font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; padding: 0.45rem 0.6rem; border: 1px solid var(--stroke); border-radius: 3px; color: var(--bone); }
+.ver::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); margin-right: 0.55em; vertical-align: 0.1em; }
+.v1__meta > img { height: 4.2rem; width: auto; margin-block: -0.9rem; }
+.v1__meta img.mark { height: 1.4rem; margin: 0; }
+.chip { background: #fff; border-radius: 3px; padding: 0.55rem 0.8rem; }
+.chip img { height: 1.7rem; width: auto; }
+.tagline { display: inline-grid; justify-items: center; gap: 0.6rem; }
+.tagline img { height: 1.3rem; width: auto; } .tagline img + img { height: 2rem; }
+
+.v1__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3.5rem clamp(1.5rem, 3vw, 3rem); margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.v1__story { grid-column: 1 / span 7; display: grid; gap: 1rem; align-content: start; }
+.v1__story p { max-width: 60ch; color: var(--granite); text-wrap: pretty; }
+.v1__story p:first-child { font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.02em; color: var(--bone); }
+.notes { grid-column: 9 / span 4; align-self: start; border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1.25rem 0.6rem; }
+.notes h3 { font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--pale); padding-bottom: 0.9rem; }
+.notes li { display: grid; grid-template-columns: 1.2rem 1fr; padding-block: 0.6rem; border-top: 1px solid var(--lift); font-size: 0.875rem; line-height: 1.43; }
+.notes li::before { content: "+"; font-family: var(--sc-font-mono); color: var(--green); }
+.notes.notes--wide { grid-column: 1 / -1; }
+.notes--wide ul { columns: 2; column-gap: clamp(1.5rem, 3vw, 3rem); }
+.notes--wide li { break-inside: avoid; }
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--lift); }
+.facts--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.facts div { padding: 1.25rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.75rem; }
+.facts div:first-child { padding-left: 0; }
+.facts div + div { border-left: 1px solid var(--lift); }
+.facts b { font-size: 2.25rem; line-height: 1; letter-spacing: -0.031em; font-variant-numeric: tabular-nums; }
+.facts div > span { font-family: var(--sc-font-mono); font-size: 0.75rem; line-height: 1.3; letter-spacing: -0.02em; text-transform: uppercase; color: var(--pale); min-height: 2.6em; }
+.src { grid-column: 1 / -1; margin-top: -2.25rem; }
+
+/* media */
+.mag, .shot, .clip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; align-content: start; min-width: 0; }
+.mag, .shots, .split, .diff, .shot--wide, .rel .loop { grid-column: 1 / -1; }
+.pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.pages img, .shot img { width: 100%; height: auto; border-radius: 10px; }
+.reel > img { height: auto; border-radius: 10px; }
+.vids { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
+.vids--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.vids video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; background: var(--lift); }
+.reel { --n: 5; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.75rem; scrollbar-width: thin; scrollbar-color: var(--stroke) transparent; }
+.reel > * { flex: none; width: calc((100% - (var(--n) - 1) * 1rem) / var(--n)); scroll-snap-align: start; }
+.reel--part { --n: 2.3; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+.split > * { grid-column: auto; }
+.split--narrow { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } .split--narrow .reel--part { --n: 2.6; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.duo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.duo .v1__story { grid-column: auto; }
+.clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block: 2.5rem 0; }
+.clip > div { aspect-ratio: 600 / 390; border-radius: 10px; overflow: hidden; background: var(--bone); }
+.clip--big > div { aspect-ratio: 16 / 9; background: #000; }
+.clip video { width: 100%; height: 100%; object-fit: cover; }
+.diff { width: 100%; border-collapse: collapse; text-align: left; }
+.diff caption { text-align: left; font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--pale); padding-bottom: 0.9rem; }
+.diff th { font-family: var(--sc-font-mono); font-weight: 400; font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--granite); padding: 0.6rem 1rem 0.6rem 0; width: 50%; }
+.diff td { padding: 0.95rem 1rem 0.95rem 0; border-top: 1px solid var(--lift); vertical-align: top; }
+.diff td:first-child { color: var(--granite); text-decoration: line-through; text-decoration-color: var(--mid); }
+.diff td:last-child::before { content: "+ "; font-family: var(--sc-font-mono); color: var(--green); }
+.tr { aspect-ratio: 16 / 6; background: #002233; border-radius: 10px; display: grid; place-content: center; justify-items: center; gap: clamp(0.8rem, 2vw, 1.4rem); }
+.tr img { border-radius: 0; width: auto; height: clamp(1.3rem, 3vw, 2.6rem); }
+.tr img + img { height: clamp(2rem, 4.4vw, 3.9rem); }
+
+/* --------------------------------------------------------- Sapati pieces */
+.lead { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+.lead__copy { display: grid; gap: 1rem; } .lead__copy p { color: var(--granite); max-width: 40ch; }
+.reel--art { margin-top: 2.5rem; }
+.reel--art .piece { width: min(20rem, 78vw); display: grid; gap: 0.8rem; }
+.art { aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; position: relative; display: grid; }
+.a-video { aspect-ratio: 16 / 9; background: #000; }
+.a-video video { width: 100%; height: 100%; object-fit: cover; }
+.a-post { background: #FD6546; color: #fff; padding: 1.5rem; align-content: space-between; }
+.a-post strong { font-weight: 700; font-size: 2.75rem; letter-spacing: -0.045em; line-height: 0.92; overflow-wrap: anywhere; }
+.a-post p { font-size: 1.02rem; line-height: 1.35; max-width: 17ch; font-weight: 500; }
+.a-post img { width: 8.5rem; height: auto; margin-left: -0.5rem; }
+.a-mail { background: #fff; color: #2E2D2C; align-content: start; }
+.a-mail header { padding: 0.9rem 1.2rem; border-bottom: 1px solid #0000001a; display: flex; justify-content: space-between; align-items: center; }
+.a-mail header img { width: 6.5rem; height: auto; margin-left: -0.4rem; }
+.a-mail header span { font-family: var(--sc-font-mono); font-size: 0.62rem; color: #8A8784; letter-spacing: 0.06em; text-transform: uppercase; }
+.a-mail div { padding: 1.4rem 1.2rem; display: grid; gap: 0.8rem; }
+.a-mail strong { font-weight: 640; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1.04; }
+.a-mail p { font-size: 0.88rem; line-height: 1.5; color: #575756; }
+.a-mail u { justify-self: start; text-decoration: none; background: #FD6546; color: #2A1008; font-weight: 620; font-size: 0.82rem; padding: 0.55rem 0.85rem; border-radius: 4px; }
+.a-slide { background: #575756; color: #fff; padding: 1.5rem; align-content: space-between; }
+.a-slide small { font-family: var(--sc-font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #FFC9BA; }
+.a-slide strong { font-weight: 640; font-size: 1.9rem; letter-spacing: -0.035em; line-height: 1; }
+.a-slide strong b { color: #FF9A80; font-weight: inherit; }
+.a-slide p { font-size: 0.88rem; line-height: 1.45; color: #E9E7E4; max-width: 24ch; }
+.a-look { background: #EDEBE7; color: #2E2D2C; padding: 1.5rem; align-content: space-between; }
+.a-look .bars { height: 4.2rem; background: repeating-linear-gradient(90deg, #2E2D2C 0 3px, transparent 3px 5px, #2E2D2C 5px 6px, transparent 6px 10px, #2E2D2C 10px 14px, transparent 14px 16px); width: 62%; }
+.a-look strong { font-weight: 640; font-size: 2.05rem; letter-spacing: -0.04em; line-height: 0.98; }
+.a-look p { font-size: 0.9rem; line-height: 1.45; color: #575756; max-width: 24ch; }
+.a-look i { font-style: normal; font-family: var(--sc-font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: #C63A1B; }
+
+/* ----------------------------------------------------- Caixa Fácil (pin) */
+.caixa { height: 460svh; }
+.caixa__stage { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; padding-top: var(--bar); }
+.caixa__grid { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(1.5rem, 3.5vw, 3.5rem); align-items: center; }
+.caixa__copy { display: grid; gap: 1rem; }
+.caixa__copy h2 { font-size: clamp(1.8rem, 1.1rem + 2.2vw, 2.75rem); letter-spacing: -0.031em; line-height: 1.1; }
+.caixa__copy p { color: var(--granite); max-width: 38ch; }
+.caixa__copy .src { margin-top: 0.4rem; }
+.pos { background: #fff; color: #2E2D2C; border-radius: 10px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-height: min(31rem, 68svh); }
+.pos__tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #00000014; background: var(--bone); }
+.pos__tabs button {
+  appearance: none; border: 0; background: none; cursor: pointer; text-align: left; font-family: inherit;
+  padding: 0.8rem 0.9rem; min-height: 2.75rem; min-width: 0; overflow: hidden; display: grid; gap: 0.1rem; position: relative; color: #8A8784;
+  font-size: 0.86rem; transition: color 160ms var(--ease), background-color 160ms var(--ease);
+}
+.pos__tabs button i { font-style: normal; font-family: var(--sc-font-mono); font-size: 0.68rem; }
+.pos__tabs button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pos__tabs button + button { border-left: 1px solid #00000010; }
+.pos__tabs button.done { color: #575756; }
+.pos__tabs button[aria-current="step"] { color: #2E2D2C; background: #fff; }
+.pos__tabs button[aria-current="step"]::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 3px; background: #FD6546; }
+.pos__tabs button:focus-visible { outline-offset: -3px; }
+.pos__body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); min-height: 0; }
+.pos__body > * { min-width: 0; }
+.pos__main { padding: 1.4rem 1.5rem; display: grid; align-content: start; gap: 1rem; }
+.pos__main h3 { font-weight: 500; font-size: 1.3rem; letter-spacing: -0.025em; }
+.opt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.opt span { min-width: 0; padding: 0.8rem 0.9rem; border-radius: 8px; box-shadow: inset 0 0 0 1px #0000001f; font-size: 0.98rem; font-weight: 500; display: grid; gap: 0.2rem; align-content: start; overflow-wrap: anywhere; }
+.opt span.sel { box-shadow: inset 0 0 0 2px #FD6546; background: #FFF4F0; }
+.opt span small { font-family: var(--sc-font-mono); font-weight: 400; font-size: 0.72rem; color: #8A8784; min-height: 1.1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.field { padding: 0.8rem 0.9rem; border-radius: 8px; box-shadow: inset 0 0 0 1px #0000002a; font-size: 0.95rem; color: #8A8784; }
+.lines { display: grid; }
+.lines li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0.3rem 1rem; padding-block: 0.65rem; border-bottom: 1px solid #0000000f; font-size: 0.95rem; align-items: baseline; }
+.lines small { font-family: var(--sc-font-mono); font-size: 0.74rem; color: #8A8784; }
+.lines b { font-family: var(--sc-font-mono); font-weight: 500; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.okay { display: grid; gap: 0.5rem; padding: 1.1rem; border-radius: 10px; background: #FFF4F0; }
+.okay strong { font-weight: 500; font-size: 1.5rem; letter-spacing: -0.025em; }
+.pos__sum { background: var(--bone); border-left: 1px solid #00000010; padding: 1.4rem 1.25rem; display: grid; align-content: start; gap: 0.2rem; font-size: 0.9rem; }
+.pos__sum h4 { margin: 0 0 0.5rem; font-family: var(--sc-font-mono); font-size: 0.7rem; letter-spacing: -0.02em; text-transform: uppercase; color: #6b6663; }
+.pos__sum div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 0.75rem; padding-block: 0.5rem; border-bottom: 1px dashed #00000018; }
+.pos__sum div span:first-child { color: #6b6663; }
+.pos__sum div span:last-child { text-align: right; font-weight: 500; }
+.pos__sum .tot { border: 0; margin-top: 0.6rem; align-items: baseline; }
+.pos__sum .tot span:last-child { font-size: clamp(1.15rem, 0.6rem + 1vw, 1.6rem); white-space: nowrap; letter-spacing: -0.031em; font-variant-numeric: tabular-nums; }
+.pos__sum .wait { color: #a5a09c; font-weight: 400; }
+
+/* ------------------------------------------------------------- logo loop */
+.loop { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); padding-block: 1rem; }
+.loop__track { display: flex; align-items: center; gap: clamp(2.5rem, 5vw, 4.5rem); width: max-content; padding-right: clamp(2.5rem, 5vw, 4.5rem); animation: loop 44s linear infinite; }
+.loop:hover .loop__track, .paused .loop__track, .paused .ring svg { animation-play-state: paused; }
+@keyframes loop { to { transform: translateX(-50%); } }
+.loop img { height: 1.9rem; width: auto; max-width: none; flex: none; }
+.loop img.tall { height: 3rem; }
+.loop img.xtall { height: 5rem; margin-block: -1.4rem; }
+.loop span { font-size: 1.35rem; letter-spacing: -0.025em; color: var(--bone); white-space: nowrap; }
+.pausebtn { appearance: none; border: 0; background: none; cursor: pointer; margin-top: 1rem; min-height: 2.75rem; padding: 0.4rem 0; font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--granite); text-decoration: underline; text-underline-offset: 0.3em; }
+
+/* -------------------------------------------------------------------- close */
+.close { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; border-top: 1px solid var(--lift); }
+.close__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: center; padding-block: clamp(5rem, 14svh, 8rem) 4rem; }
+.card { --sc-ink: var(--canvas); background: var(--bone); color: var(--canvas); border-radius: 20px; padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 1.75rem; max-width: 44rem; }
+.card .label { color: var(--canvas); }
+.card h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 2.75rem); letter-spacing: -0.031em; line-height: 1.1; max-width: 16ch; }
+.entry { display: grid; gap: 0.5rem; max-width: 30rem; }
+.entry label { font-family: var(--sc-font-mono); font-size: 0.75rem; letter-spacing: -0.02em; text-transform: uppercase; color: var(--mid); }
+.entry__row { display: flex; align-items: center; gap: 0.75rem; border-bottom: 1px solid var(--granite); transition: border-color 160ms var(--ease); }
+.entry__row:focus-within { border-color: var(--canvas); }
+.entry__row span { font-family: var(--sc-font-mono); font-size: 0.9rem; color: var(--orange); }
+.entry input { flex: 1; min-width: 0; appearance: none; border: 0; background: none; outline: none; padding: 0.7rem 0; font: inherit; font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem); letter-spacing: -0.025em; color: var(--canvas); }
+.entry input::placeholder { color: var(--pale); }
+.close__act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; }
+.close__act .mono { color: var(--mid); }
+.ring { width: clamp(9rem, 16vw, 13rem); aspect-ratio: 1; position: relative; display: grid; place-items: center; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 40s linear infinite; }
+.ring text { font-family: var(--sc-font-mono); font-size: 9.4px; letter-spacing: 0.1em; text-transform: uppercase; fill: var(--granite); }
+.ring b { font-size: clamp(2.25rem, 4vw, 3.25rem); letter-spacing: -0.04em; }
+@keyframes spin { to { rotate: 360deg; } }
+.foot { border-top: 1px solid var(--lift); }
+.foot .w { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding-block: 1.5rem; font-size: 0.875rem; color: var(--granite); }
+.foot p { max-width: 62ch; }
+
+/* ------------------------------------------------------------------ mobile */
+@media (max-width: 1079px) {
+  .v1__story, .notes { grid-column: 1 / -1; }
+  .duo, .hero__grid, .lead { grid-template-columns: 1fr; }
+  .hero { align-items: start; }
+}
+@media (max-width: 860px) {
+  .evs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts:not(.facts--3) div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .facts:not(.facts--3) div:nth-child(n+3) { border-top: 1px solid var(--lift); }
+  .facts--3 { grid-template-columns: 1fr; } .facts--3 div { padding-left: 0; } .facts--3 div + div { border-left: 0; border-top: 1px solid var(--lift); }
+  .facts div > span { min-height: 0; }
+  .notes--wide ul { columns: 1; }
+  .clips, .shots, .split, .split--narrow { grid-template-columns: 1fr; }
+  .pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .vids { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 0.75rem; }
+  .vids video { flex: none; width: 58%; scroll-snap-align: start; }
+  .reel, .reel--part, .split--narrow .reel--part { --n: 1.3; }
+  .tr { aspect-ratio: 4 / 3; }
+  .caixa__stage { align-items: start; }
+  .caixa__grid { grid-template-columns: 1fr; gap: 1rem; padding-top: 1.25rem; }
+  .caixa__copy p:not(.src) { display: none; }
+  .caixa__copy .src { margin: 0; }
+  .pos { min-height: 0; }
+  .pos__body { grid-template-columns: 1fr; }
+  .pos__sum { display: none; }
+  .pos__tabs button { padding: 0.6rem 0.45rem; font-size: 0.68rem; }
+  .pos__main { padding: 1.1rem; min-height: 19.5rem; }
+  .opt span { padding: 0.75rem; font-size: 0.9rem; }
+  .close__in { grid-template-columns: 1fr; }
+  .ring { order: -1; width: 7.5rem; }
+  .log a { grid-template-columns: 2.8rem minmax(0, 1fr) auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caixa { height: auto; padding-block: 3rem; } .caixa__stage { position: static; height: auto; padding-top: 0; }
+  .loop { overflow-x: auto; } .loop__track, .ring svg { animation: none; }
+  .owner.flip { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="w">
+    <a class="brand" href="#top"><img src="/tech/assets/divimo-neg.svg" width="780" height="376" alt="DIVIMO"><span>/TECH</span></a>
+    <nav class="versions" aria-label="Versões">
+      <a href="#donos" data-nav="donos" title="Três trocas de dono">Log</a>
+      <a href="#v1" data-nav="v1" title="Sapati">v1.0</a>
+      <a href="#v11" data-nav="v11" title="SetaERP">v1.1</a>
+      <a href="#v2" data-nav="v2" title="Seta é Linx">v2.0</a>
+      <a href="#v25" data-nav="v25" title="Universo Linx">v2.5</a>
+      <a href="#v3" data-nav="v3" title="TOTVS">v3.0</a>
+      <a href="#v4" data-nav="v4" title="Prisma">v4.0</a>
+      <a href="#conversar" data-nav="conversar" title="Sua empresa">v5.0</a>
+    </nav>
+    <p class="who"><i class="pulse" aria-hidden="true"></i><span class="who__k">Cliente: </span><span class="owner" data-owner-out>SetaDigital</span></p>
+    <a class="cta" href="https://wa.me/5545999309292" data-wa>Vamos conversar</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1 · curiosity -->
+  <section class="hero" id="top" data-owner="SetaDigital">
+    <div class="w hero__grid">
+      <div class="hero__copy">
+        <h1 class="disp" id="h1" aria-label="O cliente mudou de dono três vezes. O designer continuou o mesmo.">O cliente mudou de dono três vezes. <em>O designer continuou o mesmo.</em></h1>
+        <p>Dez anos de design para empresas de software: SetaDigital, Linx, Stone, TOTVS e Prisma. A história contada versão por versão, como as notas de atualização de um sistema.</p>
+        <div class="hero__row">
+          <a class="cta" href="https://wa.me/5545999309292" data-wa>Vamos conversar</a>
+          <a class="ghost" href="#donos">Ler o changelog</a>
+        </div>
+        <span class="mono">Diego Vieira · Cascavel, Brasil</span>
+      </div>
+      <div class="frame">
+        <div class="frame__top"><i aria-hidden="true"><b></b></i><span class="mono">divimo/tech · changelog</span><span class="mono"><i class="pulse" style="display:inline-block"></i>em produção</span></div>
+        <div class="tiles">
+          <div><span>Anos de trabalho</span><b>10</b></div>
+          <div><span>Trocas de dono</span><b>3</b></div>
+          <div class="ok"><span>Trocas de designer</span><b>0</b></div>
+        </div>
+        <ol class="log">
+          <li><a href="#v1"><b>v1.0</b>Sapati<span>SetaDigital</span></a></li>
+          <li><a href="#v11"><b>v1.1</b>SetaERP<span>SetaDigital</span></a></li>
+          <li><a href="#v2"><b>v2.0</b>Agora, a Seta é Linx<span>Linx</span></a></li>
+          <li><a href="#v25"><b>v2.5</b>Universo Linx<span>Stone</span></a></li>
+          <li><a href="#v3"><b>v3.0</b>Linx agora é TOTVS<span>TOTVS</span></a></li>
+          <li><a href="#v4"><b>v4.0</b>Prisma<span>Prisma</span></a></li>
+          <li><a href="#conversar"><b>v5.0</b>Sua empresa<span>não lançada</span></a></li>
+        </ol>
+        <canvas id="waves" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · the peak: the owner changes, the signature does not -->
+  <section class="rel owners" id="donos" data-owner="SetaDigital">
+    <div class="w">
+      <div class="v1__head">
+        <div class="v1__meta"><span class="ver">Log</span></div>
+        <h2 class="disp">Três trocas de dono em dez anos.</h2>
+      </div>
+      <ol class="evs">
+        <li class="ev">
+          <div class="plate"><img src="/tech/assets/seta-pos.webp" width="720" height="236" alt="Logo SetaDigital"></div>
+          <p class="yr">fundada em 2005</p>
+          <h3>SetaDigital</h3>
+          <p>ERP para lojas de calçados, feito em Cascavel, no Paraná. Quando foi vendida, tinha 70 pessoas e 2,1 mil lojistas clientes.</p>
+        </li>
+        <li class="ev">
+          <div class="plate"><img src="/tech/assets/linx-seta-pos.svg" width="1000" height="221" alt="Logos Linx e SetaDigital lado a lado"></div>
+          <p class="yr">outubro de 2019</p>
+          <h3>A Linx compra a Seta.</h3>
+          <p>Um negócio de até R$ 36,8 milhões. As duas marcas passam a assinar juntas. O trabalho continua.</p>
+        </li>
+        <li class="ev">
+          <div class="plate"><img src="/tech/assets/stoneco-pos.svg" width="789" height="155" alt="Logo StoneCo"></div>
+          <p class="yr">junho de 2021</p>
+          <h3>A Stone compra a Linx.</h3>
+          <p>Novo dono, e o verde da Stone entra em algumas peças. A mesa de trabalho é a mesma.</p>
+        </li>
+        <li class="ev">
+          <div class="plate"><img src="/tech/assets/totvs-pos.svg" width="302" height="92" alt="Logo TOTVS"></div>
+          <p class="yr">julho de 2025</p>
+          <h3>A TOTVS compra a Linx.</h3>
+          <p>R$ 3,05 bilhões e a terceira troca de dono. Marca nova, regras novas, mesmo designer.</p>
+        </li>
+      </ol>
+      <div class="sign">
+        <strong>Design: Diego Vieira, DIVIMO</strong>
+        <span class="mono">trocas de dono: <b>3</b> · trocas de designer: <b>0</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · recognition: the Sapati release, on Sapati's own ground -->
+  <section class="rel" id="v1" data-owner="SetaDigital">
+    <div class="w">
+      <div class="v1__head">
+        <div class="v1__meta">
+          <span class="ver">v1.0</span>
+          <img src="/tech/assets/sapati-neg.svg" width="1080" height="500" alt="Sapati, sapataria inteligente">
+        </div>
+        <h2 class="disp">A software house que abriu uma loja para provar o próprio sistema.</h2>
+      </div>
+      <div class="v1__body">
+        <div class="v1__story">
+          <p>A SetaDigital vendia ERP para lojas de calçados. Para saber se o sistema aguentava um sábado de movimento, abriu a própria loja.</p>
+          <p>A Sapati foi apresentada pela Seta como a primeira loja-laboratório do Brasil. Tudo o que o time criava era testado no balcão, com cliente de verdade, antes de chegar ao caixa dos lojistas. O que dava certo virava produto. O que dava errado virava aprendizado, e os dois eram contados para a base de clientes.</p>
+          <p>Meu papel foi o de sempre: design. As peças que contavam essa história para os lojistas: apresentações comerciais, e-mail marketing, vídeos e as animações que rodavam nos telões das feiras.</p>
+        </div>
+        <div class="notes">
+          <h3>Notas da versão</h3>
+          <ul>
+            <li>Apresentações comerciais para novos lojistas</li>
+            <li>E-mail marketing para a base de clientes</li>
+            <li>Animações para os telões das feiras</li>
+            <li>Vídeos institucionais e de vendas (edição)</li>
+          </ul>
+        </div>
+        <div class="facts">
+          <div><b>2</b><span>anos de pesquisa antes de abrir a loja</span></div>
+          <div><b>3</b><span>anos de loja funcionando</span></div>
+          <div><b>7</b><span>tecnologias testadas no balcão</span></div>
+          <div><b>60+</b><span>marcas de calçados vendidas</span></div>
+        </div>
+        <p class="src">Fonte dos números: Acervo Sapati, SetaDigital, 2020.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · appetite: the pieces travel sideways -->
+  <section class="rel rel--tight" id="pecas" data-nav-of="v1" data-owner="SetaDigital">
+    <div class="w">
+      <div class="lead">
+        <div class="lead__copy">
+          <h3 class="rel__sub">O que a gente criava para vender o sistema.</h3>
+          <p>Materiais para feiras, feitos para parar quem passava pelo estande e transformar curiosidade em contato. E conteúdo para redes sociais e e-mail, para fortalecer a marca e explicar o sistema a quem ainda não era cliente.</p>
+        </div>
+        <figure class="clip clip--big">
+          <div class="a-video"><video src="/tech/assets/checkout-mobile.mp4" poster="/tech/assets/checkout-mobile.webp" muted loop playsinline controls preload="none" aria-label="Animação Checkout Mobile do SetaApp"></video></div>
+          <figcaption>Animação · telão de feira</figcaption>
+        </figure>
+      </div>
+      <div class="reel reel--art" tabindex="0" role="group" aria-label="Peças da Sapati">
+<figure class="piece">
+          <div class="art a-post">
+            <strong>#amo<wbr>sapati</strong>
+            <p>Todo par separado por numeração. Você prova tudo.</p>
+            <img src="/tech/assets/sapati-neg.svg" width="1080" height="500" alt="Sapati">
+          </div>
+          <figcaption>Post · Instagram</figcaption>
+        </figure>
+<figure class="piece">
+          <div class="art a-mail">
+            <header><img src="/tech/assets/sapati-pos.svg" width="1080" height="500" alt="Sapati"><span>Acervo Sapati</span></header>
+            <div>
+              <strong>O que 3 anos de loja ensinaram sobre autoatendimento</strong>
+              <p>O cliente fechava a própria compra no terminal. Funcionou melhor com o público de 20 a 25 anos e nos horários de maior movimento.</p>
+              <u>Ler a lição completa</u>
+            </div>
+          </div>
+          <figcaption>E-mail marketing · base de lojistas</figcaption>
+        </figure>
+<figure class="piece">
+          <div class="art a-slide">
+            <small>Apresentação comercial · SetaERP</small>
+            <strong>Testado no balcão <b>antes</b> de chegar ao seu caixa.</strong>
+            <p>Sete tecnologias passaram pela loja-laboratório antes de virar produto para o lojista.</p>
+          </div>
+          <figcaption>Slide de vendas · novos clientes</figcaption>
+        </figure>
+<figure class="piece">
+          <div class="art a-look">
+            <i>Como Vestir · telão da loja</i>
+            <div class="bars" aria-hidden="true"></div>
+            <div>
+              <strong>Bipou o código, viu o look.</strong>
+              <p>A leitura do código de barras mostra roupas que combinam com aquele par.</p>
+            </div>
+          </div>
+          <figcaption>Tela de loja · ponto de venda</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · control: the ERP itself -->
+  <section class="rel" id="v11" data-owner="SetaDigital">
+    <div class="w">
+      <div class="v1__head">
+        <div class="v1__meta">
+          <span class="ver">v1.1</span>
+          <span class="chip"><img src="/tech/assets/seta-pos.webp" width="720" height="236" alt="SetaDigital"></span>
+        </div>
+        <h2 class="disp">O ERP ganhou cara de produto.</h2>
+      </div>
+      <div class="v1__body">
+        <div class="v1__story">
+          <p>Um ERP de loja é usado oito horas por dia por gente que não escolheu usá-lo: a vendedora, o caixa, a gerente.</p>
+          <p>Redesenhei a estrutura das telas do SetaERP pensando nessa pessoa. Uma tela principal que começa por uma busca. O caixa em cinco passos. O crediário e o Acelerador de Giro seguindo a mesma lógica, para que quem aprende uma tela já saiba usar a próxima.</p>
+          <p>O site da SetaDigital saiu do mesmo raciocínio: menos menu, mais caminho.</p>
+        </div>
+        <div class="notes">
+          <h3>Notas da versão</h3>
+          <ul>
+            <li>Tela principal do SetaERP</li>
+            <li>Caixa Fácil: a venda em 5 passos</li>
+            <li>Crediário</li>
+            <li>Acelerador de Giro</li>
+            <li>Site da SetaDigital</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rel rel--tight" id="telas" data-nav-of="v11" data-owner="SetaDigital">
+    <div class="w">
+      <h3 class="rel__sub">A estrutura das telas, do jeito que eu desenhei de maneira simplificada.</h3>
+      <div class="clips">
+          <figure class="clip"><div><video data-auto src="/tech/assets/erp-principal.mp4" poster="/tech/assets/erp-principal.webp" muted loop playsinline preload="none" aria-label="Estrutura da tela principal do SetaERP"></video></div><figcaption>Tela principal</figcaption></figure>
+          <figure class="clip"><div><video data-auto src="/tech/assets/erp-caixa.mp4" poster="/tech/assets/erp-caixa.webp" muted loop playsinline preload="none" aria-label="Estrutura do Caixa Fácil"></video></div><figcaption>Caixa Fácil</figcaption></figure>
+          <figure class="clip"><div><video data-auto src="/tech/assets/erp-crediario.mp4" poster="/tech/assets/erp-crediario.webp" muted loop playsinline preload="none" aria-label="Estrutura da tela de crediário"></video></div><figcaption>Crediário</figcaption></figure>
+          <figure class="clip"><div><video data-auto src="/tech/assets/erp-giro.mp4" poster="/tech/assets/erp-giro.webp" muted loop playsinline preload="none" aria-label="Estrutura do Acelerador de Giro"></video></div><figcaption>Acelerador de Giro</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · control: the till in five steps -->
+  <section class="caixa" id="caixa-facil" data-nav-of="v11" data-owner="SetaDigital">
+    <div class="caixa__stage">
+      <div class="w caixa__grid">
+        <div class="caixa__copy">
+          <h2 class="disp">Caixa Fácil: a venda inteira em 5 passos.</h2>
+          <p>Vendedor, cliente, produtos, pagamento, finalização. A ordem saiu da observação do caixa da Sapati e virou o caixa dos lojistas da Seta.</p>
+          <p>Role a página ou toque nas etapas.</p>
+          <p class="src">Versão interativa. Dados de demonstração.</p>
+        </div>
+        <div class="pos" id="pos">
+          <div class="pos__tabs" role="group" aria-label="Etapas da venda">
+            <button type="button"><i>1</i><span>Vendedor</span></button>
+            <button type="button"><i>2</i><span>Cliente</span></button>
+            <button type="button"><i>3</i><span>Produtos</span></button>
+            <button type="button"><i>4</i><span>Pagamento</span></button>
+            <button type="button"><i>5</i><span>Finalização</span></button>
+          </div>
+          <div class="pos__body">
+            <div class="pos__main" id="posMain" aria-live="polite"></div>
+            <aside class="pos__sum" id="posSum" aria-label="Resumo da venda"></aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · two brands, one stand -->
+  <section class="rel" id="v2" data-owner="Linx">
+    <div class="w">
+      <div class="v1__head">
+        <div class="v1__meta">
+          <span class="ver">v2.0</span>
+          <span class="chip"><img src="/tech/assets/linx-seta-pos.svg" width="1000" height="221" alt="Linx e SetaDigital"></span>
+        </div>
+        <h2 class="disp">Agora, a Seta é Linx.</h2>
+      </div>
+      <div class="duo">
+        <figure class="clip clip--big">
+          <div><video data-auto src="/tech/assets/telao-seta-linx.mp4" poster="/tech/assets/telao-seta-linx.webp" muted loop playsinline controls preload="none" aria-label="Animação Agora, a Seta é Linx"></video></div>
+          <figcaption>Animação · telão de feira · 2019</figcaption>
+        </figure>
+        <div class="v1__story">
+          <p>Em outubro de 2019 a Linx comprou a Seta. Para 2,1 mil lojistas, a pergunta era uma só: o sistema que eu uso todo dia vai continuar existindo?</p>
+          <p>Para as 70 pessoas da empresa, a pergunta era outra. A comunicação precisava responder às duas antes que virassem boato.</p>
+          <p>Para fora, a animação dos telões, os e-mails para a base e as apresentações com as duas marcas assinando juntas. Para dentro, a comunicação interna explicando o que mudava e o que continuava igual.</p>
+        </div>
+      </div>
+      <div class="v1__body">
+        <div class="notes notes--wide">
+          <h3>Notas da versão</h3>
+          <ul>
+            <li>Animação de anúncio para os telões das feiras</li>
+            <li>Campanhas para manter a base de lojistas</li>
+            <li>E-mail marketing informativo</li>
+            <li>Apresentações comerciais com as duas marcas</li>
+            <li>Comunicação interna para os funcionários</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · breadth -->
+  <section class="rel" id="v25" data-owner="Stone">
+    <div class="w">
+      <div class="v1__head">
+        <div class="v1__meta">
+          <span class="ver">v2.5</span>
+          <img class="mark" src="/tech/assets/stoneco-neg.svg" width="789" height="155" alt="StoneCo">
+        </div>
+        <h2 class="disp">Uma marca virou um universo de produtos.</h2>
+      </div>
+      <div class="v1__body">
+        <div class="v1__story">
+          <p>Dentro da Linx, a Seta deixou de ser a empresa e passou a ser uma vertical entre muitas. O manual da marca fala em mais de 180 soluções.</p>
+          <p>O trabalho mudou de natureza. Já não era cuidar de uma marca, era manter vários produtos reconhecíveis ao mesmo tempo, cada um com cor, tom e público próprios, e todos com cara da mesma casa.</p>
+          <p>Em 2021 a Stone comprou a Linx. No dia a dia do design mudou pouco: em materiais pontuais, o verde e a marca da Stone entravam ao lado da Linx.</p>
+        </div>
+        <div class="notes">
+          <h3>Notas da versão</h3>
+          <ul>
+            <li>Microvix: vídeos e peças de campanha</li>
+            <li>Plugg.To: posts e carrosséis de Instagram</li>
+            <li>Mercadapp: redes sociais e carrosséis</li>
+            <li>Linx Commerce: comunicação do produto</li>
+            <li>Materiais pontuais com a marca Stone</li>
+          </ul>
+        </div>
+        <div class="split">
+          <figure class="mag">
+            <div class="vids vids--2">
+              <video data-auto src="/tech/assets/microvix-suporte.mp4" poster="/tech/assets/microvix-suporte.webp" muted loop playsinline controls preload="none" aria-label="Animação: suporte do Microvix pelo WhatsApp"></video>
+              <video data-auto src="/tech/assets/microvix-digitalize.mp4" poster="/tech/assets/microvix-digitalize.webp" muted loop playsinline controls preload="none" aria-label="Animação: Microvix Digital B2C"></video>
+            </div>
+            <figcaption>Microvix · animações de produto</figcaption>
+          </figure>
+          <figure class="mag">
+            <div class="reel reel--part" tabindex="0" role="group" aria-label="Carrossel Linx Commerce, 7 telas">
+            <img src="/tech/assets/linxcommerce-carrossel-01.webp" width="864" height="1080" alt="Capa: Checklist B2B, sua operação está pronta pra escalar?" loading="lazy">
+            <img src="/tech/assets/linxcommerce-carrossel-02.webp" width="864" height="1080" alt="Crescer no B2B digital é questão de estrutura" loading="lazy">
+            <img src="/tech/assets/linxcommerce-carrossel-03.webp" width="864" height="1080" alt="Item 1: pedidos sem falar com um representante" loading="lazy">
+            <img src="/tech/assets/linxcommerce-carrossel-04.webp" width="864" height="1080" alt="Item 2: preço e condições por cliente" loading="lazy">
+            <img src="/tech/assets/linxcommerce-carrossel-05.webp" width="864" height="1080" alt="Item 3: o time comercial usa o portal" loading="lazy">
+            <img src="/tech/assets/linxcommerce-carrossel-06.webp" width="864" height="1080" alt="Item 4: probabilidade de recompra em 30 dias" loading="lazy">
+            <img src="/tech/assets/linxcommerce-carrossel-07.webp" width="864" height="1080" alt="Chamada final: e-book gratuito da Linx Commerce" loading="lazy">
+            </div>
+            <figcaption>Linx Commerce · carrossel de Instagram · 7 telas</figcaption>
+          </figure>
+        </div>
+        <figure class="mag">
+          <div class="reel" tabindex="0" role="group" aria-label="Carrossel Mercadapp, 5 telas">
+            <img src="/tech/assets/mercadapp-carrossel-01.webp" width="864" height="1080" alt="Capa: você ainda não oferece cashback no seu app?" loading="lazy">
+            <img src="/tech/assets/mercadapp-carrossel-02.webp" width="864" height="1080" alt="O cashback vai muito além de uma promoção" loading="lazy">
+            <img src="/tech/assets/mercadapp-carrossel-03.webp" width="864" height="1080" alt="Defina as regras do seu jeito" loading="lazy">
+            <img src="/tech/assets/mercadapp-carrossel-04.webp" width="864" height="1080" alt="Transforme benefícios em resultados" loading="lazy">
+            <img src="/tech/assets/mercadapp-carrossel-05.webp" width="864" height="1080" alt="Chamada final: seu aplicativo pode vender muito mais" loading="lazy">
+          </div>
+          <figcaption>Mercadapp · carrossel de Instagram · 5 telas</figcaption>
+        </figure>
+      <div class="loop" id="loop" aria-label="Marcas e produtos atendidos">
+        <div class="loop__track">
+          <img class="xtall" src="/tech/assets/linx-mono-neg.svg" width="948" height="602" alt="Linx">
+          <span>Microvix</span>
+          <img class="xtall" src="/tech/assets/pluggto-neg.svg" width="1920" height="1350" alt="Plugg.to by TOTVS">
+          <span>Linx Commerce</span>
+          <img class="tall" src="/tech/assets/mercadapp-neg.svg" width="1283" height="315" alt="Mercadapp">
+          <img src="/tech/assets/stoneco-neg.svg" width="789" height="155" alt="StoneCo">
+          <img class="tall" src="/tech/assets/totvs-neg.svg" width="302" height="92" alt="TOTVS">
+          <span>Prisma</span>
+          <img class="xtall" src="/tech/assets/linx-mono-neg.svg" width="948" height="602" alt="" aria-hidden="true">
+          <span aria-hidden="true">Microvix</span>
+          <img class="xtall" src="/tech/assets/pluggto-neg.svg" width="1920" height="1350" alt="" aria-hidden="true">
+          <span aria-hidden="true">Linx Commerce</span>
+          <img class="tall" src="/tech/assets/mercadapp-neg.svg" width="1283" height="315" alt="" aria-hidden="true">
+          <img src="/tech/assets/stoneco-neg.svg" width="789" height="155" alt="" aria-hidden="true">
+          <img class="tall" src="/tech/assets/totvs-neg.svg" width="302" height="92" alt="" aria-hidden="true">
+          <span aria-hidden="true">Prisma</span>
+        </div>
+      </div>
+      </div>
+      <button class="pausebtn" type="button" id="pause" aria-pressed="false">Pausar animações</button>
+    </div>
+  </section>
+
+  <!-- 7 · new rules -->
+  <section class="rel" id="v3" data-owner="TOTVS">
+    <div class="w">
+      <div class="v1__head">
+        <div class="v1__meta">
+          <span class="ver">v3.0</span>
+          <span class="tagline"><img src="/tech/assets/tagline-linx-totvs-neg.png" width="1400" height="164" alt="Linx agora é TOTVS"><img src="/tech/assets/totvs-neg.svg" width="302" height="92" alt="TOTVS"></span>
+        </div>
+        <h2 class="disp">Terceira marca. Regras novas. O prazo de sempre.</h2>
+      </div>
+      <div class="v1__body">
+        <div class="v1__story">
+          <p>Em julho de 2025 a TOTVS anunciou a compra da Linx. Em maio de 2026 chegou o guia de transição, e com ele uma lista de coisas que deixavam de existir.</p>
+          <p>Eu não escrevi essas regras. Meu trabalho é aplicá-las sem errar, peça por peça, enquanto a produção do mês continua saindo.</p>
+          <p>A novidade desta fase são os vídeos verticais com apresentador gerado por IA, já na identidade TOTVS: o produto aparece como Microvix e a assinatura final é o logo da TOTVS.</p>
+        </div>
+        <div class="notes">
+          <h3>Notas da versão</h3>
+          <ul>
+            <li>Vídeos verticais com avatar de IA</li>
+            <li>Animações na identidade TOTVS</li>
+            <li>Plugg.To by TOTVS: posts e carrosséis</li>
+            <li>Linx Reshop: peças de campanha</li>
+            <li>Peças de transição da marca</li>
+          </ul>
+        </div>
+        <figure class="mag">
+          <div class="vids">
+            <video data-auto src="/tech/assets/totvs-motion-1.mp4" poster="/tech/assets/totvs-motion-1.webp" muted loop playsinline preload="none" aria-label="Motion: a IA já vende para o seu cliente"></video>
+            <video data-auto src="/tech/assets/totvs-motion-2.mp4" poster="/tech/assets/totvs-motion-2.webp" muted loop playsinline preload="none" aria-label="Motion: a IA já trabalha para você"></video>
+            <video data-auto src="/tech/assets/totvs-motion-3.mp4" poster="/tech/assets/totvs-motion-3.webp" muted loop playsinline controls preload="none" aria-label="Motion: e-book Tendências do Varejo Global 2027"></video>
+            <video data-auto src="/tech/assets/microvix-agente.mp4" poster="/tech/assets/microvix-agente.webp" muted loop playsinline controls preload="none" aria-label="Motion: o Agente Microvix faz para você"></video>
+            <video data-auto src="/tech/assets/totvs-avatar.mp4" poster="/tech/assets/totvs-avatar.webp" muted loop playsinline controls preload="none" aria-label="Vídeo com apresentador de IA sobre o e-book de tendências"></video>
+            <video data-auto src="/tech/assets/microvix-ad.mp4" poster="/tech/assets/microvix-ad.webp" muted loop playsinline controls preload="none" aria-label="Vídeo com apresentadora de IA sobre estoque no Microvix"></video>
+          </div>
+          <figcaption>Vídeos verticais · motions da campanha Tendências do Varejo Global 2027 e do Agente Microvix, e dois vídeos com apresentador de IA</figcaption>
+        </figure>
+        <figure class="mag">
+          <div class="pages">
+            <img src="/tech/assets/totvs-ebook-01.webp" width="793" height="1123" alt="Capa do e-book Tendências do Varejo Global 2027" loading="lazy">
+            <img src="/tech/assets/totvs-ebook-04.webp" width="793" height="1123" alt="Abertura do capítulo Potência Humana" loading="lazy">
+            <img src="/tech/assets/totvs-ebook-11.webp" width="793" height="1123" alt="Página de conteúdo do e-book" loading="lazy">
+          </div>
+          <figcaption>E-book Tendências do Varejo Global 2027 · 3 de 36 páginas</figcaption>
+        </figure>
+        <div class="split split--narrow">
+          <figure class="shot"><img src="/tech/assets/reshop-cashback.webp" width="864" height="1136" alt="Peça de campanha: aumente a fidelidade e as vendas da sua loja com o Cashback do Linx Reshop" loading="lazy"><figcaption>Linx Reshop · peça de campanha</figcaption></figure>
+          <figure class="mag">
+            <div class="reel reel--part" tabindex="0" role="group" aria-label="Carrossel Plugg.To by TOTVS, 5 telas">
+            <img src="/tech/assets/pluggto-carrossel-01.webp" width="864" height="1080" alt="Capa: 3 passos para não travar a expedição de Last Mile na Black Friday" loading="lazy">
+            <img src="/tech/assets/pluggto-carrossel-02.webp" width="864" height="1080" alt="Passo 1: unificação de estoque" loading="lazy">
+            <img src="/tech/assets/pluggto-carrossel-03.webp" width="864" height="1080" alt="Passo 2: raio de entrega e horário de corte" loading="lazy">
+            <img src="/tech/assets/pluggto-carrossel-04.webp" width="864" height="1080" alt="Passo 3: fluxo de expedição expressa" loading="lazy">
+            <img src="/tech/assets/pluggto-carrossel-05.webp" width="864" height="1080" alt="Chamada final: conecte sua loja aos canais de envio rápido" loading="lazy">
+          </div>
+            <figcaption>Plugg.To by TOTVS · carrossel de Instagram · 5 telas</figcaption>
+          </figure>
+        </div>
+        <table class="diff">
+          <caption>O que o guia de transição mudou em cada peça</caption>
+          <thead><tr><th scope="col">Antes</th><th scope="col">Agora</th></tr></thead>
+          <tbody>
+            <tr><td>Logo da Linx assinando as peças</td><td>A frase "Linx agora é TOTVS" com o logo TOTVS</td></tr>
+            <tr><td>Cada produto com logo próprio</td><td>Produtos escritos em texto, sem logo</td></tr>
+            <tr><td>Laranja como cor da casa</td><td>Azul escuro, com laranja só em detalhes</td></tr>
+            <tr><td>Duas famílias de fonte da Linx</td><td>Uma fonte só, a da TOTVS</td></tr>
+          </tbody>
+        </table>
+        <figure class="shot shot--wide">
+          <div class="tr"><img src="/tech/assets/tagline-linx-totvs-neg.png" width="1400" height="164" alt="Linx agora é TOTVS"><img src="/tech/assets/totvs-neg.svg" width="302" height="92" alt="TOTVS"></div>
+          <figcaption>Assinatura de transição · arquivos oficiais da marca, aplicados como o guia pede</figcaption>
+        </figure>
+        <div class="facts facts--3">
+          <div><b>70 mil+</b><span>clientes da TOTVS</span></div>
+          <div><b>12</b><span>segmentos atendidos</span></div>
+          <div><b>70+</b><span>escritórios no Brasil e na América Latina</span></div>
+        </div>
+        <p class="src">Fonte dos números: Apresentação Institucional TOTVS, 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · the newest client -->
+  <section class="rel" id="v4" data-owner="Prisma">
+    <div class="w">
+      <div class="v1__head">
+        <div class="v1__meta">
+          <span class="ver">v4.0</span>
+          <span class="chip"><img src="/tech/assets/prisma-pos.png" width="1319" height="280" alt="Prisma Softwares de Gestão"></span>
+        </div>
+        <h2 class="disp">Atualizar toda a comunicação sem tocar no logo.</h2>
+      </div>
+      <div class="v1__body">
+        <div class="v1__story">
+          <p>A Prisma é uma software house de Cascavel, Canal Diamante da Senior Sistemas. A marca, as cores principais e as fontes já existiam. O que tinha ficado para trás era todo o resto.</p>
+          <p>A regra do projeto é simples de dizer e difícil de cumprir: o logo não muda. Diagramação, elementos, fotografia, ícones e tom mudam em volta dele, até a comunicação alcançar o produto.</p>
+          <p>É o cliente mais novo deste changelog. Tudo sai de um único design system: a revista institucional, o manual de identidade para 2027, os e-mails e os posts.</p>
+        </div>
+        <div class="notes">
+          <h3>Notas da versão</h3>
+          <ul>
+            <li>Design system da marca</li>
+            <li>Redesenho da revista institucional</li>
+            <li>Manual de identidade 2027</li>
+            <li>E-mail marketing de marca</li>
+            <li>Posts para redes sociais</li>
+          </ul>
+        </div>
+        <figure class="mag">
+          <div class="pages">
+          <img src="/tech/assets/prisma-revista-01.webp" width="794" height="1123" alt="Capa da revista Prisma 2026" loading="lazy">
+          <img src="/tech/assets/prisma-revista-04.webp" width="794" height="1123" alt="Página de princípios da Prisma" loading="lazy">
+          <img src="/tech/assets/prisma-revista-11.webp" width="794" height="1123" alt="Página com a plataforma de soluções da Prisma" loading="lazy">
+          <img src="/tech/assets/prisma-revista-14.webp" width="794" height="1123" alt="Abertura do capítulo de logística" loading="lazy">
+          <img src="/tech/assets/prisma-revista-20.webp" width="794" height="1123" alt="Página do capítulo de manutenção" loading="lazy">
+          <img src="/tech/assets/prisma-revista-33.webp" width="794" height="1123" alt="Contracapa da revista Prisma 2026" loading="lazy">
+          </div>
+          <figcaption>Revista institucional 2026 · 6 de 33 páginas</figcaption>
+        </figure>
+        <div class="shots">
+          <figure class="shot"><img src="/tech/assets/prisma-carrossel.webp" width="864" height="1080" alt="Slide de carrossel da Prisma sobre os requisitos para os novos documentos fiscais" loading="lazy"><figcaption>Carrossel para redes sociais · 2026</figcaption></figure>
+          <figure class="shot"><img src="/tech/assets/prisma-ds.webp" width="864" height="1080" alt="Cores e tipografia do design system da Prisma" loading="lazy"><figcaption>Design system · cores e tipografia em uso</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · resolution: the client field waits for a name -->
+  <section class="close" id="conversar" data-owner="sua empresa">
+    <div class="w close__in">
+      <div class="card">
+        <span class="label"><i class="pulse" aria-hidden="true"></i>v5.0 · não lançada</span>
+        <h2>A próxima versão pode ter o nome da sua empresa.</h2>
+        <div class="entry">
+          <label for="company">Cliente</label>
+          <div class="entry__row"><span aria-hidden="true">&gt;</span><input id="company" type="text" autocomplete="organization" placeholder="nome da empresa" maxlength="40"></div>
+        </div>
+        <div class="close__act">
+          <a class="cta cta--dark" href="https://wa.me/5545999309292" data-wa>Vamos conversar</a>
+          <span class="mono">WhatsApp +55 45 99930-9292</span>
+        </div>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="rp" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><text><textPath href="#rp">10 anos · 3 trocas de dono · 1 designer · 10 anos · 3 trocas de dono · 1 designer · </textPath></text></svg>
+        <b>10</b>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="w">
+        <p>As marcas citadas pertencem aos seus titulares e aparecem aqui como registro de trabalho.</p>
+        <p><img src="/tech/assets/divimo-neg.svg" width="780" height="376" alt="DIVIMO" style="width:5.5rem;height:auto"></p>
+      </div>
+    </footer>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+
+  /* act progress, measured the same way the engine does */
+  function progress(el) {
+    var r = el.getBoundingClientRect();
+    var travel = Math.max(r.height - innerHeight, 1);
+    return clamp(-r.top / travel, 0, 1);
+  }
+
+  /* ------------------------------------------------ the client slot ---- */
+  var outs = $$('[data-owner-out]');
+  var owner = 'SetaDigital';
+  var typed = '';
+  function setOwner(name) {
+    if (name === owner) return;
+    owner = name;
+    outs.forEach(function (o) {
+      o.textContent = name;
+      o.classList.remove('flip'); void o.offsetWidth; o.classList.add('flip');
+    });
+  }
+
+  /* ------------------------------------------------ Caixa Fácil -------- */
+  var sale = {
+    sellers: ['Ana P.', 'Marcos L.', 'Júlia R.', 'Renato S.'], seller: 2,
+    client: 'Consumidor final',
+    items: [['Scarpin couro preto', 'nº 36', 259.9], ['Tênis casual branco', 'nº 38', 199.9], ['Meia soquete, kit com 3', 'único', 29.9]],
+    pays: [['Pix', 1], ['Débito', 1], ['Crédito', 3], ['Crediário', 5]], pay: 2
+  };
+  var brl = function (n) { return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+  var total = sale.items.reduce(function (a, i) { return a + i[2]; }, 0);
+  var caixa = $('#caixa-facil'), tabs = $$('.pos__tabs button'), posMain = $('#posMain'), posSum = $('#posSum'), step = -1;
+  function screen(n) {
+    if (n === 0) return '<h3>Quem está vendendo?</h3><div class="opt">' + sale.sellers.map(function (s, i) {
+      return '<span class="' + (i === sale.seller ? 'sel' : '') + '">' + s + '<small>' + (i === sale.seller ? 'selecionada' : 'disponível') + '</small></span>'; }).join('') + '</div>';
+    if (n === 1) return '<h3>Para quem é a venda?</h3><div class="field">Buscar por nome ou telefone</div><div class="opt"><span class="sel">' + sale.client + '<small>sem cadastro</small></span><span>Novo cadastro<small>nome e telefone</small></span></div>';
+    if (n === 2) return '<h3>Produtos</h3><ul class="lines">' + sale.items.map(function (i) {
+      return '<li><span>' + i[0] + '</span><small>' + i[1] + '</small><b>' + brl(i[2]) + '</b></li>'; }).join('') + '</ul>';
+    if (n === 3) return '<h3>Como vai pagar?</h3><div class="opt">' + sale.pays.map(function (p, i) {
+      return '<span class="' + (i === sale.pay ? 'sel' : '') + '">' + p[0] + '<small>' + (p[1] > 1 ? p[1] + 'x ' + brl(total / p[1]) : 'à vista') + '</small></span>'; }).join('') + '</div>';
+    return '<h3>Finalização</h3><div class="okay"><strong>Venda concluída.</strong><span>' + sale.items.length + ' itens, ' + brl(total) + ' no ' + sale.pays[sale.pay][0].toLowerCase() + ' em ' + sale.pays[sale.pay][1] + 'x.</span></div><div class="field">Cupom enviado para impressão</div>';
+  }
+  function summary(n) {
+    var w = '<span class="wait">aguardando</span>';
+    return '<h4>Resumo da venda</h4>' +
+      '<div><span>Vendedor</span><span>' + sale.sellers[sale.seller] + '</span></div>' +
+      '<div><span>Cliente</span><span>' + (n >= 1 ? sale.client : w) + '</span></div>' +
+      '<div><span>Itens</span><span>' + (n >= 2 ? sale.items.length : w) + '</span></div>' +
+      '<div><span>Pagamento</span><span>' + (n >= 3 ? sale.pays[sale.pay][0] + ' ' + sale.pays[sale.pay][1] + 'x' : w) + '</span></div>' +
+      '<div class="tot"><span>Total</span><span>' + brl(n >= 2 ? total : 0) + '</span></div>';
+  }
+  function setStep(n) {
+    if (n === step) return; step = n;
+    tabs.forEach(function (t, i) {
+      if (i === n) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current');
+      t.classList.toggle('done', i < n);
+    });
+    posMain.innerHTML = screen(n); posSum.innerHTML = summary(n);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () {
+      if (!reduce) { var r = caixa.getBoundingClientRect(), travel = Math.max(r.height - innerHeight, 1); scrollTo({ top: scrollY + r.top + travel * ((i + 0.5) / 5), behavior: 'smooth' }); }
+      setStep(i);
+    });
+  });
+  setStep(0);
+
+  /* ------------------------------------------------ hero waves --------- */
+  var hero = $('#top'), wc = $('#waves'), wx = wc.getContext('2d'), wvis = true, paused = false, t0 = 0;
+  function sizeWaves() {
+    var r = wc.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    wc.width = Math.round(r.width * d); wc.height = Math.round(r.height * d); wc._d = d;
+  }
+  function drawWaves(t) {
+    var d = wc._d || 1, W = wc.width, H = wc.height, g = 22 * d;
+    wx.clearRect(0, 0, W, H);
+    var cols = Math.ceil(W / g) + 1, rows = Math.ceil(H / g) + 1;
+    for (var y = 0; y < rows; y++) for (var x = 0; x < cols; x++) {
+      var a = Math.sin(x * 0.32 + t * 0.9 + y * 0.18) + Math.sin(y * 0.41 - t * 0.6 + x * 0.07) + Math.sin((x + y) * 0.15 + t * 0.35);
+      var k = clamp((a + 1.1) / 3.2, 0, 1);
+      if (k < 0.08) continue;
+      var s = (1.5 + k * 6.5) * d, cx = x * g, cy = y * g, kind = (x * 7 + y * 13) % 3;
+      wx.fillStyle = k > 0.88 ? 'rgb(238,96,24)' : 'rgba(238,238,238,' + (0.06 + k * 0.34) + ')';
+      if (kind === 0) wx.fillRect(cx - s / 2, cy - s / 2, s, s);
+      else if (kind === 1) { wx.beginPath(); wx.arc(cx, cy, s / 2, 0, 6.2832); wx.fill(); }
+      else { wx.beginPath(); wx.moveTo(cx, cy - s * 0.58); wx.lineTo(cx + s * 0.58, cy + s * 0.46); wx.lineTo(cx - s * 0.58, cy + s * 0.46); wx.closePath(); wx.fill(); }
+    }
+  }
+  function loop(now) {
+    if (wvis && !paused && !reduce) { t0 += 0.016; drawWaves(t0); }
+    requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(function (e) { wvis = e[0].isIntersecting; }).observe(hero);
+
+  /* ------------------------------------------------ headline shuffle --- */
+  function shuffle(el) {
+    if (reduce) return;
+    var nodes = [], walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = walk.nextNode())) nodes.push([n, n.nodeValue]);
+    var glyphs = 'abcdefghijklmnopqrstuvxz0123456789', start = performance.now(), dur = 900, len = el.textContent.length;
+    (function tick(now) {
+      var k = (now - start) / dur, seen = 0;
+      nodes.forEach(function (pair) {
+        var out = '';
+        for (var i = 0; i < pair[1].length; i++, seen++) {
+          var ch = pair[1][i];
+          out += (ch === ' ' || seen / len < k) ? ch : glyphs[(Math.random() * glyphs.length) | 0];
+        }
+        pair[0].nodeValue = out;
+      });
+      if (k < 1) requestAnimationFrame(tick); else nodes.forEach(function (pair) { pair[0].nodeValue = pair[1]; });
+    })(start);
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { shuffle($('#h1')); });
+
+  /* ------------------------------------------------ contact ------------ */
+  var input = $('#company'), was = $$('[data-wa]');
+  function wa() {
+    var msg = typed ? 'Olá, Diego. Vi o changelog da DIVIMO e quero conversar sobre a ' + typed + '.' : 'Olá, Diego. Vi o changelog da DIVIMO e quero conversar.';
+    was.forEach(function (a) { a.href = 'https://wa.me/5545999309292?text=' + encodeURIComponent(msg); });
+  }
+  input.addEventListener('input', function () { typed = input.value.trim(); wa(); tick(); });
+  wa();
+
+  var vids = $$('video[data-auto], .a-video video');
+  if (!reduce) vids.forEach(function (v) {
+    new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting && e[0].intersectionRatio > 0.5 && !paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    }, { threshold: [0, 0.5] }).observe(v);
+  });
+
+  $('#pause').addEventListener('click', function () {
+    paused = !paused; document.body.classList.toggle('paused', paused);
+    this.setAttribute('aria-pressed', String(paused)); this.textContent = paused ? 'Retomar animações' : 'Pausar animações';
+    if (paused) vids.forEach(function (v) { v.pause(); });
+  });
+
+  /* ------------------------------------------------ one frame loop ----- */
+  var zones = $$('main > section'), navs = $$('[data-nav]');
+  var queued = false;
+  function tick() {
+    queued = false;
+    var mid = innerHeight * 0.5, here = zones[0];
+    zones.forEach(function (z) { if (z.getBoundingClientRect().top <= mid) here = z; });
+    if (!reduce) setStep(clamp(Math.floor(progress(caixa) * 5), 0, 4));
+    var name = here.id === 'conversar' ? (typed || 'sua empresa') : (here.dataset.owner || 'SetaDigital');
+    setOwner(name);
+    var navId = here.dataset.navOf || here.id;
+    navs.forEach(function (a) { if (a.dataset.nav === navId) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  function ask() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', function () { sizeWaves(); drawWaves(t0 || 2); ask(); });
+  sizeWaves(); drawWaves(2); tick(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
