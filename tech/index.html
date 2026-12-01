@@ -22,9 +22,9 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 :root {
-  --canvas: #101010; --lift: #1d1a18; --stroke: #3d3a39; --mid: #4d4947;
-  --granite: #8a8380; --pale: #b8b3b0; --bone: #eeeeee; --chalk: #fafafa;
-  --orange: #ee6018; --green: #a0ca92; --line: #2a2625;
+  --canvas: #101010; --lift: rgb(255 255 255 / 0.13); --stroke: rgb(255 255 255 / 0.32); --mid: rgb(255 255 255 / 0.45);
+  --granite: rgb(255 255 255 / 0.74); --pale: rgb(255 255 255 / 0.86); --bone: #ffffff; --chalk: #fafafa;
+  --orange: #ee6018; --green: #a0ca92; --line: rgb(255 255 255 / 0.18);
   --sc-canvas: var(--canvas); --sc-surface: var(--lift);
   --sc-ink: var(--bone); --sc-ink-soft: var(--granite);
   --sc-accent: var(--orange); --sc-accent-ink: var(--canvas);
@@ -37,12 +37,36 @@ a { color: inherit; }
 }
 
 html { scroll-padding-top: var(--bar); }
-body { background: var(--canvas); color: var(--bone); font-family: var(--sc-font-text); font-weight: 400; line-height: 1.5; }
+/* one gradient for the whole page: white, blue, black. Stops are pinned to the sections by script. */
+html { background: #000; }
+body {
+  background: var(--page-bg, linear-gradient(180deg, #fff 0, #f3f7fe 4%, #c6dcf8 9%, #1f63d6 13%, #0d43a8 45%, #072566 62%, #04163f 76%, #020a1f 90%, #000 100%));
+  color: var(--bone); font-family: var(--sc-font-text); font-weight: 400; line-height: 1.5; }
 .w { width: 100%; max-width: 75rem; margin-inline: auto; padding-inline: var(--pad); }
 h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; }
 h1, h2, h3, h4, strong, b { font-weight: 400; }
 ol, ul { padding: 0; list-style: none; }
 img, video { display: block; max-width: 100%; }
+/* top of the page sits on white: dark ink there */
+.ink-dark {
+  --bone: #0a1222; --granite: #4a5870; --pale: #2c3a52; --mid: #6b7891;
+  --lift: rgb(10 25 60 / 0.12); --line: rgb(10 25 60 / 0.16); --stroke: rgb(10 25 60 / 0.3);
+  --green: #2e7d3c; --orange: #c94a0c;
+  color: var(--bone);
+}
+.ink-dark .cta { background: #0a1222; color: #fff; }
+@media (hover: hover) and (pointer: fine) { .ink-dark .cta:hover { background: #1c2a44; } }
+/* dark panels keep light ink wherever they sit */
+.on-dark {
+  --bone: #eeeeee; --granite: #8a8380; --pale: #b8b3b0; --mid: #4d4947;
+  --lift: #1d1a18; --line: #2a2625; --stroke: #3d3a39;
+  color: var(--bone);
+}
+/* film grain over the gradient, like the reference */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 70; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 .mono, .label, figcaption, .src { font-family: var(--sc-font-mono); font-size: 0.75rem; line-height: 1.35; letter-spacing: -0.02em; text-transform: uppercase; color: var(--granite); }
 .disp { font-family: var(--sc-font-display); font-weight: 400; letter-spacing: -0.04em; line-height: 1; text-wrap: balance; }
 .pulse { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); margin-right: 0.55em; vertical-align: 0.12em; flex: none; }
@@ -70,7 +94,7 @@ img, video { display: block; max-width: 100%; }
 /* ---------------------------------------------------------------- top bar */
 .bar {
   position: fixed; z-index: 60; inset: 0 0 auto 0; height: var(--bar);
-  background: var(--canvas); border-bottom: 1px solid var(--lift);
+  background: rgb(4 8 20 / 0.78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid rgb(255 255 255 / 0.1);
 }
 .bar .w { height: 100%; display: flex; align-items: center; gap: 1rem 1.75rem; }
 .brand { display: flex; align-items: flex-end; gap: 0.3rem; text-decoration: none; flex: none; }
@@ -133,6 +157,7 @@ img, video { display: block; max-width: 100%; }
 .sign .mono b:first-of-type { color: var(--orange); } .sign .mono b:last-of-type { color: var(--green); }
 
 /* --------------------------------------------------------------- releases */
+.owners { border-top: 0; }
 .rel { padding-block: clamp(5rem, 9vw, 7.5rem) clamp(4rem, 7vw, 6rem); border-top: 1px solid var(--lift); }
 .rel--tight { padding-top: clamp(2.5rem, 5vw, 4rem); border-top: 0; }
 .rel h2 { font-size: clamp(2rem, 1.2rem + 2.4vw, 2.75rem); letter-spacing: -0.031em; line-height: 1.1; max-width: 22ch; }
@@ -294,7 +319,7 @@ img, video { display: block; max-width: 100%; }
 /* -------------------------------------------------------------------- close */
 .close { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; border-top: 1px solid var(--lift); }
 .close__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: center; padding-block: clamp(5rem, 14svh, 8rem) 4rem; }
-.card { --sc-ink: var(--canvas); background: var(--bone); color: var(--canvas); border-radius: 20px; padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 1.75rem; max-width: 44rem; }
+.card { --mid: #4d4947; --pale: #9a9592; --granite: #6b6663; background: #eeeeee; color: var(--canvas); border-radius: 20px; padding: clamp(1.5rem, 4vw, 3rem); display: grid; gap: 1.75rem; max-width: 44rem; }
 .card .label { color: var(--canvas); }
 .card h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 2.75rem); letter-spacing: -0.031em; line-height: 1.1; max-width: 16ch; }
 .entry { display: grid; gap: 0.5rem; max-width: 30rem; }
@@ -378,7 +403,7 @@ img, video { display: block; max-width: 100%; }
 <main>
 
   <!-- 1 · curiosity -->
-  <section class="hero" id="top" data-owner="SetaDigital">
+  <section class="hero ink-dark" id="top" data-owner="SetaDigital">
     <div class="w hero__grid">
       <div class="hero__copy">
         <h1 class="disp" id="h1" aria-label="O cliente mudou de dono três vezes. O designer continuou o mesmo.">O cliente mudou de dono três vezes. <em>O designer continuou o mesmo.</em></h1>
@@ -389,7 +414,7 @@ img, video { display: block; max-width: 100%; }
         </div>
         <span class="mono">Diego Vieira · Cascavel, Brasil</span>
       </div>
-      <div class="frame">
+      <div class="frame on-dark">
         <div class="frame__top"><i aria-hidden="true"><b></b></i><span class="mono">divimo/tech · changelog</span><span class="mono"><i class="pulse" style="display:inline-block"></i>em produção</span></div>
         <div class="tiles">
           <div><span>Anos de trabalho</span><b>10</b></div>
@@ -411,7 +436,7 @@ img, video { display: block; max-width: 100%; }
   </section>
 
   <!-- 2 · the peak: the owner changes, the signature does not -->
-  <section class="rel owners" id="donos" data-owner="SetaDigital">
+  <section class="rel owners ink-dark" id="donos" data-owner="SetaDigital">
     <div class="w">
       <div class="v1__head">
         <div class="v1__meta"><span class="ver">Log</span></div>
@@ -1045,6 +1070,20 @@ img, video { display: block; max-width: 100%; }
   function ask() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
   addEventListener('scroll', ask, { passive: true });
   addEventListener('resize', function () { sizeWaves(); drawWaves(t0 || 2); ask(); });
+  function paint() {
+    var top = function (id) { return document.getElementById(id).getBoundingClientRect().top + scrollY; };
+    var H = document.documentElement.scrollHeight, d = document.getElementById('donos');
+    var v1 = top('v1') + parseFloat(getComputedStyle(document.getElementById('v1')).paddingTop) * 0.9;
+    var st = [
+      ['#ffffff', 0], ['#f3f7fe', top('donos')], ['#c6dcf8', top('donos') + d.offsetHeight * 0.7],
+      ['#1f63d6', v1], ['#1857cc', top('v11')], ['#0f49b6', top('v2')], ['#0b3a95', top('v25')],
+      ['#072970', top('v3')], ['#041a47', top('v4')], ['#020b21', top('conversar')], ['#000000', H]
+    ];
+    document.body.style.setProperty('--page-bg', 'linear-gradient(180deg,' + st.map(function (x) { return x[0] + ' ' + Math.round(x[1]) + 'px'; }).join(',') + ')');
+  }
+  addEventListener('load', paint);
+  addEventListener('resize', paint);
+  paint();
   sizeWaves(); drawWaves(2); tick(); requestAnimationFrame(loop);
 })();
 </script>
