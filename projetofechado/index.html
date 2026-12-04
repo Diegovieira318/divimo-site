@@ -303,6 +303,8 @@ body[data-ground="dark"] .folio{color:#F4F4F1}
 .price .lab{color:var(--sc-ink-soft)}
 .price .val{margin-top:.6rem;font-size:clamp(3.4rem,2rem + 4.6vw,6rem);font-weight:700;letter-spacing:-.05em;line-height:1}
 .price .val small{font-size:.32em;letter-spacing:0;vertical-align:.9em;margin-right:.15em}
+.price .was{margin-top:.5rem;color:var(--sc-ink-soft);font-size:var(--sc-t-sm);font-weight:600}
+.price .was s{text-decoration-thickness:2px}
 .price .inst{margin-top:.5rem;color:var(--sc-ink-soft);font-size:var(--sc-t-sm)}
 .buy{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem;font-size:var(--sc-t-xl);padding:.15em .35em;min-height:44px}
 .buy svg{width:1.1em;height:1.1em}
@@ -394,7 +396,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <div class="cover__tt" id="tt"></div>
   <div class="w cover__row">
     <p class="cover__hint"><span class="cover__dot"></span><span class="hint-m">Toque e arraste as letras.</span><span class="hint-d">Passe o mouse, arraste e clique nas letras.</span> Editar tem que ser assim: livre.</p>
-    <p class="cover__buy">8 documentos em .ai, editáveis no Illustrator, por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit&nbsp;→</a></p>
+    <p class="cover__buy">11 documentos em .ai, editáveis no Illustrator, com os bônus inclusos, por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit&nbsp;→</a></p>
   </div>
 </section>
 
@@ -404,7 +406,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="hero__copy">
       <h2>Projeto bem apresentado não pede desconto<span class="dot" aria-hidden="true"></span></h2>
       <p class="hero__lede">Os documentos que eu uso para vender e entregar marcas de R$ 30 mil. Do primeiro orçamento ao termo de entrega, editáveis no Illustrator.</p>
-      <p class="hero__buy">O kit completo sai por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit&nbsp;→</a></p>
+      <p class="hero__buy">O kit completo, com os bônus, sai por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit&nbsp;→</a></p>
       <p class="hero__meta">8 arquivos em .ai + PDF · acesso imediato · 7 dias de garantia</p>
     </div>
     <div class="hero__vis" id="hv" aria-hidden="true">
@@ -466,12 +468,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <article class="doc" style="--i:5"><div class="doc__img"><img src="/projetofechado/img/briefing.webp" width="900" height="1273" alt="Primeira página do briefing de marca"></div>
         <div class="doc__cap"><b>05</b><h3>Briefing de marca <small>7 PÁGS</small></h3><p>As perguntas certas antes do primeiro traço.</p></div></article>
       <article class="doc doc--land" style="--i:6"><div class="doc__img"><img src="/projetofechado/img/ap-01-nami.webp" width="1600" height="900" alt="Capa da apresentação de marca aplicada à NAMI Empreendimentos"></div>
-        <div class="doc__cap"><b>06</b><h3>Apresentação de marca <small>56 PÁGS</small><span class="pill pill--lime">Bônus</span></h3><p>A peça que faz o cliente aprovar. O capítulo III é inteiro dela.</p></div></article>
+        <div class="doc__cap"><b>06</b><h3>Apresentação de marca <small>56 PÁGS</small><span class="pill pill--lime">Bônus incluso</span></h3><p>A peça que faz o cliente aprovar. O capítulo III é inteiro dela.</p></div></article>
       <article class="doc" style="--i:7"><div class="doc__img"><img src="/projetofechado/img/termo.webp" width="900" height="1273" alt="Termo de aceite e entrega"></div>
         <div class="doc__cap"><b>07</b><h3>Termo de aceite</h3><p>O projeto fecha de verdade, com assinatura.</p></div></article>
       <article class="doc" style="--i:8"><div class="doc__img"><img src="/projetofechado/img/pesquisa.webp" width="900" height="1273" alt="Pesquisa de satisfação"></div>
         <div class="doc__cap"><b>08</b><h3>Pesquisa de satisfação</h3><p>Vira o depoimento que vende o próximo projeto.</p></div></article>
-      <p class="rail__end">Tudo em .ai, para você trocar cor, fonte e grid e colocar a sua marca.<span>Mais um PDF interativo com sumário clicável para visualizar o kit inteiro.</span></p>
+      <p class="rail__end">Tudo em .ai, para você trocar cor, fonte e grid e colocar a sua marca.<span>Mais os dois manuais da marca, o kit de boas-vindas e um PDF interativo com sumário clicável para visualizar o kit inteiro.</span></p>
     </div>
   </div>
 </section>
@@ -572,9 +574,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
     <div class="bonus" data-sc-in>
       <div>
-        <span class="lab">Bônus no checkout · + R$ 29,90</span>
-        <h3>A apresentação vem como bônus. Marque a caixa antes de pagar.</h3>
-        <p>Na página de pagamento aparece a oferta do bônus. Por mais R$ 29,90 você leva, também em .ai editável:</p>
+        <span class="lab">Bônus incluso · antes <s>+ R$ 29,90</s></span>
+        <h3>A apresentação agora vem junto. Sem pagar a mais.</h3>
+        <p>Antes era um adicional de R$ 29,90 no checkout. Agora está dentro do kit, também em .ai editável:</p>
         <ul><li>Apresentação de marca, 56 páginas e 7 capítulos</li><li>Manual da marca completo, 33 páginas</li><li>Manual da marca essencial, 16 páginas</li><li>Kit de boas-vindas para o cliente, 9 páginas</li></ul>
       </div>
       <div class="bonus__imgs">
@@ -628,16 +630,17 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <li>PDF interativo com sumário clicável <span>PDF</span></li>
           <li class="n"><div><em>Novo</em>Assistente com IA para Claude e ChatGPT</div><span>skill + script</span></li>
           <li class="n"><div><em>Novo</em>Guia de uso do assistente</div><span>18 págs · PDF</span></li>
-          <li class="b">Bônus: apresentação + manuais + boas-vindas <span>+ R$ 29,90</span></li>
+          <li class="b">Bônus: apresentação + manuais + boas-vindas <span><s>R$ 29,90</s> incluso</span></li>
         </ul>
       </div>
       <aside class="price" data-sc-in>
-        <span class="lab">Kit Projeto Fechado</span>
+        <span class="lab">Kit Projeto Fechado · com bônus</span>
+        <p class="was">Separados: <s>R$ 109,80</s></p>
         <div class="val num"><small>R$</small>79,90</div>
         <p class="inst">ou em até 12x no cartão · Pix · boleto</p>
         <a class="buy runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o kit
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="note"><b>Não esqueça o bônus:</b> no checkout, marque a apresentação de marca de 56 páginas, os manuais e o kit de boas-vindas por + R$ 29,90.</p>
+        <p class="note"><b>Bônus incluso:</b> a apresentação de marca de 56 páginas, os dois manuais e o kit de boas-vindas já vêm no kit. Não tem nada para marcar no checkout.</p>
         <div class="guar"><i>7</i><span>Dias de garantia. Abra, edite, teste com um cliente. Se não for para você, a Hotmart devolve 100%.</span></div>
       </aside>
     </div>
@@ -657,7 +660,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="faq">
       <h3>Dúvidas</h3>
       <div>
-        <details><summary>Como pego a apresentação de marca?</summary><p>Ela vem no bônus que aparece na página de pagamento. Marque a caixa do bônus antes de finalizar: por + R$ 29,90 você leva a apresentação, os manuais da marca e o kit de boas-vindas, todos em .ai editável.</p></details>
+        <details><summary>A apresentação de marca está inclusa?</summary><p>Sim. A apresentação de 56 páginas, os manuais da marca e o kit de boas-vindas vêm junto com o kit, sem custo extra, todos em .ai editável. Ficam na mesma área de membros.</p></details>
         <details><summary>Como funciona o assistente com IA?</summary><p>É uma skill que você instala uma vez no Claude ou no ChatGPT. Ela faz o diagnóstico do cliente com você, uma pergunta por vez, e entrega um arquivo .txt com todos os textos. No Illustrator, um script lê esse arquivo e preenche o documento do kit. O guia em PDF mostra cada passo.</p></details>
         <details><summary>Preciso pagar o Claude ou o ChatGPT?</summary><p>O assistente roda na sua própria conta do Claude ou do ChatGPT. O guia mostra como instalar em cada um.</p></details>
         <details><summary>Preciso ter o Adobe Illustrator?</summary><p>Sim. Os arquivos editáveis são .ai. O PDF interativo serve para visualizar o kit completo, mas a edição é feita no Illustrator.</p></details>
