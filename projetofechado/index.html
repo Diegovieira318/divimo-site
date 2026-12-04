@@ -183,6 +183,42 @@ body[data-ground="dark"] .folio{color:#F4F4F1}
   .path .doc{opacity:calc(.55 + .45 * clamp(0, (var(--sc-p,0) * 9 - var(--i,0) + 1.6), 1))}
 }
 
+/* ---------- NOVO · assistente com IA ---------- */
+.ai{padding-block:var(--sc-section);border-top:1px solid var(--line-d)}
+.ai__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,6vw,6.5rem);align-items:center}
+.ai__new{display:inline-flex;align-items:center;gap:.7rem}
+.ai h2{margin-top:1.3rem;font-size:clamp(2.6rem,1.2rem + 4vw,5.6rem);line-height:.95;letter-spacing:-.045em;max-width:12ch}
+.ai h2 em{font-style:normal;color:var(--sc-accent)}
+.ai__lede{margin-top:clamp(1.2rem,3vh,1.8rem);font-size:var(--sc-t-lg);line-height:1.5;color:var(--sc-ink-soft);max-width:40ch}
+.ai__steps{list-style:none;margin:clamp(1.8rem,4vh,2.6rem) 0 0;padding:0;border-top:1px solid var(--line-d);counter-reset:s}
+.ai__steps li{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.2rem 1rem;align-items:baseline;padding:1rem 0;border-bottom:1px solid var(--line-d)}
+.ai__steps b{font-size:var(--sc-t-sm);font-weight:800;color:var(--sc-accent)}
+.ai__steps h3{font-size:var(--sc-t-lg);font-weight:700;letter-spacing:var(--sc-track-snug)}
+.ai__steps p{grid-column:2;color:var(--sc-ink-soft);font-size:var(--sc-t-sm);line-height:1.5;max-width:42ch}
+.ai__steps span{grid-row:1;grid-column:3;font-size:var(--sc-t-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--sc-ink-soft);white-space:nowrap}
+.ai__steps li:last-child span{color:var(--sc-accent)}
+.ai__works{margin-top:1.4rem;font-size:var(--sc-t-sm);color:var(--sc-ink-soft);line-height:1.5}
+.ai__works b{color:var(--sc-ink)}
+.phone{position:relative;justify-self:center;width:min(23rem,100%);aspect-ratio:9/16;border-radius:30px;padding:9px;background:#1A1A1A;box-shadow:0 0 0 1px #2A2A2A,0 40px 90px -30px rgb(170 255 0/.25),0 30px 70px -30px rgb(0 0 0/.9)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:22px;background:#0A0A0A;display:block}
+.phone__snd{position:absolute;right:20px;bottom:22px;display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:999px;padding:.55rem .9rem;min-height:40px;background:rgb(10 10 10/.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#F4F4F1;font:700 var(--sc-t-xs)/1 var(--sc-font-text);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.phone__snd svg{width:1.1em;height:1.1em}
+.phone__snd[aria-pressed="true"]{background:var(--sc-accent);color:#0A0A0A}
+.guide{margin-top:clamp(3.5rem,8vw,6rem);display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(1.6rem,4vw,4rem);align-items:center;border:1px solid var(--line-d);border-radius:14px;padding:clamp(1.4rem,3.4vw,2.8rem);background:var(--sc-surface)}
+.guide h3{margin-top:.9rem;font-size:var(--sc-t-2xl);line-height:1.04;max-width:14ch}
+.guide p{margin-top:1rem;color:var(--sc-ink-soft);font-size:var(--sc-t-base);line-height:1.55;max-width:42ch}
+.guide__pages{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.guide__pages img{width:100%;height:auto;border-radius:5px;box-shadow:0 10px 30px -14px rgb(0 0 0/.8)}
+.guide__pages .cv{grid-column:1/-1}
+.guide__pages i{position:absolute;right:.8rem;bottom:.8rem;font-style:normal;font-size:var(--sc-t-xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--sc-accent);color:#0A0A0A;border-radius:999px;padding:.4em .9em}
+@media (max-width:860px){
+  .ai__grid,.guide{grid-template-columns:1fr}
+  .ai h2{font-size:clamp(2.3rem,10vw,3.4rem)}
+  .phone{width:min(19rem,82vw)}
+  .ai__steps li{grid-template-columns:2rem 1fr}
+  .ai__steps span{grid-row:auto;grid-column:2}
+}
+
 /* ---------- intertitle (authored silence) ---------- */
 .inter{min-height:88svh;display:grid;place-items:center;text-align:center;padding:var(--sc-section) var(--sc-gutter)}
 .inter .lab{color:var(--sc-ink-soft)}
@@ -260,6 +296,7 @@ body[data-ground="dark"] .folio{color:#F4F4F1}
 .inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-d)}
 .inc li{display:flex;justify-content:space-between;gap:1rem;padding:.95rem 0;border-bottom:1px solid var(--line-d);font-weight:600}
 .inc li span{color:var(--sc-ink-soft);font-weight:500;font-size:var(--sc-t-sm);white-space:nowrap}
+.inc li.n em{font-style:normal;display:inline-block;margin-right:.7em;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--sc-accent);color:#0A0A0A;border-radius:999px;padding:.3em .75em;vertical-align:.2em}
 .inc li.b{color:var(--sc-accent)}
 .inc li.b span{color:var(--sc-accent)}
 .price{position:sticky;top:6rem;border:1px solid var(--line-d);border-radius:14px;padding:clamp(1.6rem,3vw,2.6rem);background:var(--sc-surface);box-shadow:inset 0 1px 0 rgb(255 255 255/.06)}
@@ -439,6 +476,45 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </section>
 
+<!-- NOVO · ASSISTENTE COM IA -->
+<section id="ia" class="ai ink" data-folio="II|Assistente com IA" data-ground="dark">
+  <div class="w">
+    <div class="ai__grid">
+      <div data-sc-in data-sc-stagger="70">
+        <span class="ai__new"><span class="pill pill--lime">Novo no kit</span><span class="lab soft">Incluso nos R$ 79,90</span></span>
+        <h2>Você conversa. <em>O kit se preenche.</em></h2>
+        <p class="ai__lede">Um assistente com IA para o Claude e o ChatGPT. Ele faz o diagnóstico do cliente com você, escreve os textos no tom do seu estúdio e um script coloca tudo no Illustrator.</p>
+        <ol class="ai__steps">
+          <li><b>01</b><h3>Seu estúdio</h3><span>Uma vez</span><p>Você conta como trabalha, seus pacotes e preços. Ele guarda o perfil.</p></li>
+          <li><b>02</b><h3>Diagnóstico do cliente</h3><span>10 min</span><p>Uma pergunta por vez, como numa reunião. Nada de formulário.</p></li>
+          <li><b>03</b><h3>Os textos prontos</h3><span>1 min</span><p>Proposta, contrato, recibo e o resto do kit, com valor, prazo e escopo batendo entre si.</p></li>
+          <li><b>04</b><h3>Um clique no Illustrator</h3><span>30 s</span><p>O script preenche o .ai do kit e salva uma cópia com o nome do cliente.</p></li>
+        </ol>
+        <p class="ai__works">Funciona no <b>Claude</b> e no <b>ChatGPT</b>, com a sua conta. Instala uma vez e usa em todo cliente.</p>
+      </div>
+      <div class="phone" data-sc-in>
+        <video id="ai-vid" src="/projetofechado/vid/assistente.mp4" poster="/projetofechado/img/assistente-poster.webp" muted loop playsinline preload="none" aria-label="Vídeo de 37 segundos mostrando o assistente com IA e o guia de uso"></video>
+        <button class="phone__snd" id="ai-snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path class="w1" d="M16 9a4 4 0 0 1 0 6"/><path class="w2" d="M19 6a8 8 0 0 1 0 12"/></svg><span>Som</span></button>
+      </div>
+    </div>
+
+    <div class="guide" data-sc-in>
+      <div>
+        <span class="lab soft">+ Guia de uso · PDF</span>
+        <h3>18 páginas para usar sem travar.</h3>
+        <p>Da instalação ao primeiro cliente, com uma imagem para cada passo e um antes e depois real da proposta. Você não precisa saber nada de IA.</p>
+      </div>
+      <div class="guide__pages" aria-hidden="true">
+        <img class="cv" src="/projetofechado/img/guia-capa.webp" width="800" height="450" alt="" loading="lazy">
+        <img src="/projetofechado/img/guia-04-blur.webp" width="640" height="360" alt="" loading="lazy">
+        <img src="/projetofechado/img/guia-08-blur.webp" width="640" height="360" alt="" loading="lazy">
+        <img src="/projetofechado/img/guia-10-blur.webp" width="640" height="360" alt="" loading="lazy">
+        <i>18 págs</i>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- INTERTÍTULO (silêncio autoral antes do pico) -->
 <section class="inter ink" data-folio="III|A apresentação de marca" data-ground="dark">
   <div data-sc-in data-sc-stagger="90">
@@ -550,6 +626,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <li>Termo de aceite e entrega <span>2 págs · .ai</span></li>
           <li>Pesquisa de satisfação <span>2 págs · .ai</span></li>
           <li>PDF interativo com sumário clicável <span>PDF</span></li>
+          <li class="n"><div><em>Novo</em>Assistente com IA para Claude e ChatGPT</div><span>skill + script</span></li>
+          <li class="n"><div><em>Novo</em>Guia de uso do assistente</div><span>18 págs · PDF</span></li>
           <li class="b">Bônus: apresentação + manuais + boas-vindas <span>+ R$ 29,90</span></li>
         </ul>
       </div>
@@ -580,6 +658,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <h3>Dúvidas</h3>
       <div>
         <details><summary>Como pego a apresentação de marca?</summary><p>Ela vem no bônus que aparece na página de pagamento. Marque a caixa do bônus antes de finalizar: por + R$ 29,90 você leva a apresentação, os manuais da marca e o kit de boas-vindas, todos em .ai editável.</p></details>
+        <details><summary>Como funciona o assistente com IA?</summary><p>É uma skill que você instala uma vez no Claude ou no ChatGPT. Ela faz o diagnóstico do cliente com você, uma pergunta por vez, e entrega um arquivo .txt com todos os textos. No Illustrator, um script lê esse arquivo e preenche o documento do kit. O guia em PDF mostra cada passo.</p></details>
+        <details><summary>Preciso pagar o Claude ou o ChatGPT?</summary><p>O assistente roda na sua própria conta do Claude ou do ChatGPT. O guia mostra como instalar em cada um.</p></details>
         <details><summary>Preciso ter o Adobe Illustrator?</summary><p>Sim. Os arquivos editáveis são .ai. O PDF interativo serve para visualizar o kit completo, mas a edição é feita no Illustrator.</p></details>
         <details><summary>Qual fonte os arquivos usam?</summary><p>Manrope, uma fonte gratuita do Google Fonts. O link para baixar está na primeira aula da área de membros.</p></details>
         <details><summary>Funciona no Canva ou no Figma?</summary><p>Não. Nesta versão os modelos são entregues em Illustrator (.ai) e PDF.</p></details>
@@ -596,7 +676,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="colo paper" data-folio="—|Colofão" data-ground="light">
   <div class="w" data-sc-in data-sc-stagger="80">
     <h2>Seu próximo projeto já começa fechado.</h2>
-    <p class="colo__cta">Oito documentos, a sua marca em cada um, por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o Kit Projeto Fechado&nbsp;→</a></p>
+    <p class="colo__cta">Oito documentos, a sua marca em cada um e um assistente com IA que preenche, por R$ 79,90. <a class="runlink" href="https://pay.hotmart.com/H108542248Y?checkoutMode=10" data-buy>Quero o Kit Projeto Fechado&nbsp;→</a></p>
   </div>
   <footer class="w colo__foot">
     <img class="logo logo--dark" src="/projetofechado/img/divimo-logo.png" width="750" height="346" alt="DIVIMO">
@@ -736,6 +816,23 @@ ProfileCard.mount(document.getElementById('pcard'), {
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
   (function spin(){deckTick();heroTick();requestAnimationFrame(spin);})();
   folio();
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('ai-vid'),b=document.getElementById('ai-snd');if(!v)return;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(RM)v.controls=true;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting&&!RM){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){});}
+      else if(!e.isIntersecting)v.pause();
+    });},{threshold:.4}).observe(v);
+  }
+  b.addEventListener('click',function(){
+    var on=v.muted;v.muted=!on;b.setAttribute('aria-pressed',on?'true':'false');
+    if(on){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  });
 })();
 </script>
 </body>
